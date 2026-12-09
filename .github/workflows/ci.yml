@@ -1,7 +1,7 @@
 name: Documentation integrity
 'on':
   push:
-    branches: [main]
+    branches: [main, development]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -18,7 +18,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for f in README.md SKILL.md LICENSE references/quick-audit.md references/verification-records.md; do
+          for f in README.md SKILL.md LICENSE references/quick-audit.md references/verification-records.md references/engineering-protocol.md references/error-memory.md references/independent-review.md references/quality-gates.md references/templates/specification.md HANDOFF.md ROADMAP.md scripts/validate_evidence.py tests/test_quality_gates.py; do
             test -s "$f" || { echo "Missing or empty: $f" >&2; exit 1; }
           done
       - name: No unresolved merge markers
@@ -27,3 +27,5 @@ jobs:
             echo "Unresolved merge markers" >&2
             exit 1
           fi
+      - name: Structural evidence gate regression tests
+        run: python3 -m unittest discover -s tests -v

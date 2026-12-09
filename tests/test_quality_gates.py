@@ -79,7 +79,7 @@ class GateTests(unittest.TestCase):
         self.assertEqual(validate(r), [])
 
     def test_stale_self_or_unverified_review(self):
-        for change in ({"artifact_id": "old"}, {"reviewer": "builder-a"},
+        for change in ({"artifact_id": "old"}, {"reviewer": "builder-a"}, {"reviewer": " BUILDER-A "},
                        {"independent": False}, {"status": "unverified"},
                        {"evidence": []}):
             with self.subTest(change=change):

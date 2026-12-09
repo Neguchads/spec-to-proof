@@ -111,7 +111,8 @@ def validate(record):
         if status == "rejected":
             errors.append(f"{label}: rejected review")
         if status == "approved":
-            valid = (nonempty(reviewer) and reviewer != builder and
+            valid = (nonempty(reviewer) and nonempty(builder) and
+                     reviewer.strip().casefold() != builder.strip().casefold() and
                      independent is True and refs(evidence) and
                      item.get("artifact_id") == artifact)
             require(valid, f"{label}: approval lacks current independent reviewer evidence")
