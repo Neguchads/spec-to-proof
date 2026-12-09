@@ -82,9 +82,6 @@ def replay(policy, journal, policy_pin):
         require(integer(elapsed) and elapsed >= state["elapsed_ms"],
                 "elapsed budget counter regressed")
         state["elapsed_ms"] = elapsed
-        if elapsed >= spec["max_elapsed_ms"]:
-            block(state, "elapsed budget exhausted")
-            continue
         if action == "start":
             require(current in ("planned", "retry"), "start out of order")
             require(all(states[dep]["status"] == "verified" for dep in spec["depends_on"]),
@@ -137,6 +134,9 @@ def replay(policy, journal, policy_pin):
             block(state, event["reason"])
         elif action == "tick":
             require(current in ("implementing", "verifying", "retry"), "tick out of order")
+        if elapsed >= spec["max_elapsed_ms"]:
+            state["receipt_sha256"] = None
+            block(state, "elapsed budget exhausted")
     return states
 
 

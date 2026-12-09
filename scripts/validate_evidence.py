@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Validate declared gate consistency; never authenticate or execute evidence."""
-import json
 import sys
-from pathlib import Path
+
+try:
+    from .bounded_input import decode_json, read_bounded, unique_object
+except ImportError:
+    from bounded_input import decode_json, read_bounded, unique_object
 
 KINDS = {"artifact", "technical", "human"}
 MODES = {"lite", "standard", "strict"}
@@ -149,23 +152,13 @@ def validate(record):
     return errors
 
 
-def unique_object(pairs):
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError(f"duplicate JSON key: {key}")
-        result[key] = value
-    return result
-
-
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
     if len(args) != 1:
         print("Usage: validate_evidence.py RECORD.json", file=sys.stderr)
         return 2
     try:
-        record = json.loads(Path(args[0]).read_text(encoding="utf-8"),
-                            object_pairs_hook=unique_object)
+        record = decode_json(read_bounded(args[0]))
     except (OSError, UnicodeError, ValueError) as exc:
         print(f"Invalid or unreadable record: {exc}", file=sys.stderr)
         return 2

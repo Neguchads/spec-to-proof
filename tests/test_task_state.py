@@ -147,3 +147,16 @@ class StateTests(unittest.TestCase):
         before = copy.deepcopy(self.journal)
         self.result()
         self.assertEqual(before, self.journal)
+
+    def test_expired_invalid_transition_is_rejected(self):
+        self.add("verified", 1000, candidate=CANDIDATE,
+                 contract_sha256=CONTRACT, receipt_sha256=RECEIPT)
+        with self.assertRaisesRegex(Blocked, "out of order"):
+            self.result()
+
+    def test_verified_at_deadline_is_blocked(self):
+        self.submit()
+        self.verified(1000)
+        state = self.result()["A"]
+        self.assertEqual(state["status"], "blocked")
+        self.assertIsNone(state["receipt_sha256"])

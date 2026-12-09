@@ -65,3 +65,7 @@ Added dependency-aware, deterministic replay of a pinned policy and journal with
 ### State verification
 
 Implementation revision 87ae9a2757de35e0acba50d62415fb2b8f956c7b: [documentation CI](https://github.com/Neguchads/spec-to-proof/actions/runs/48379433156), job 148573062718, ran 62 tests in 1.613s, OK (17 new state tests, 10 pilot tests, 35 earlier tests). [Advanced quality](https://github.com/Neguchads/spec-to-proof/actions/runs/48379433723) passed. [Workflow security](https://github.com/Neguchads/spec-to-proof/actions/runs/48379433109) was still running at the evidence snapshot. No local execution is claimed. The fixtures exercise policy replay, not an actually deployed persistent store, trusted issuer, or running-process circuit breaker. Verify final head CI separately. Next: independent review of trust boundaries, bounded input/resource handling and actual runtime worker pilot; then fresh-host agent evaluation. Rollback: revert these increment commits; no state migration.
+
+## Consolidation increment
+
+The previous head 03bcaf7 passed all three CI workflows. Added shared bounded strict JSON reader, per-command Git output and evidence byte/count limits, regular single-link input checks, portable path restrictions, and deadline transition validation. Thirteen new test methods cover input bounds and deadline handling; CI execution pending. Limits do not replace trusted staging or process isolation. No consumer projects, permissions or release changes.

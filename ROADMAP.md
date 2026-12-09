@@ -36,3 +36,10 @@
 - [x] Implement bounded journal replay, dependency checks, stale candidate/contract checks and executable transition/retry policy.
 - [x] Verify 62 tests (17 new state tests) on implementation revision 87ae9a2; record exact CI links in HANDOFF.md.
 - [ ] Integrate with a trusted durable store, external budget accounting and process supervision; validate consumer pilot.
+
+## Consolidation
+
+- [x] Bound JSON ingestion, Git captured output and evidence size/count; reject nonregular inputs and nonportable evidence paths.
+- [x] Tighten deadline transition handling and add regression cases.
+- [ ] Verify consolidation suite and record evidence.
+- [ ] Independently review and exercise real runtime isolation, trusted issuance and host supervision.

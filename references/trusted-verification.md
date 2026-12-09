@@ -65,3 +65,7 @@ Exit 0 is **integrity pass only**, exit 1 is blocked or unreadable input, and CL
 ## Rollout
 
 Start with an authorized isolated fixture and independently controlled inputs. Test omitted/downgraded criteria, changed oracle trees, stale commits, altered receipts and evidence, missing files and path escapes. Then pilot with the project's protected verifier and actual runtime. Until trusted execution and reviewer provenance exist, report the hardened assurance gate as unverified, even if the CLI succeeds locally.
+
+## Resource limits
+
+The candidate CLI rejects JSON inputs over 4 MiB, non-finite JSON numbers, duplicate keys, invalid Unicode and nonregular/symlink/hard-linked inputs. Git captured output is bounded to 16 MiB per call, with a read timeout; protected scopes are limited to 128 and criteria to 512. Evidence is limited to 256 files, 64 MiB per file and 256 MiB total. Portable paths reject traversal, control characters, reserved Windows names, fragments and case-colliding evidence references. These limits are conservative defaults, not a general sandbox. Trusted staging and host-enforced total CPU, memory, disk and process limits remain mandatory. Larger legitimate workloads require a reviewed policy change, not a silent bypass.

@@ -2,22 +2,32 @@
 """Check a candidate against independently pinned contract and evidence receipt."""
 import argparse
 import hashlib
-import json
 import os
 import re
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 try:
-    from .validate_evidence import unique_object, validate
+    from .validate_evidence import validate
+    from .bounded_input import decode_json, read_bounded, regular_input
 except ImportError:
-    from validate_evidence import unique_object, validate
+    from validate_evidence import validate
+    from bounded_input import decode_json, read_bounded, regular_input
 
 HEX = re.compile(r"[0-9a-f]{64}")
 COMMIT = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})")
 MODES = {"lite", "standard", "strict"}
 REVIEWS = {"artifact", "technical", "human"}
+MAX_GIT_OUTPUT = 16 * 1024 * 1024
+MAX_EVIDENCE_FILE = 64 * 1024 * 1024
+MAX_EVIDENCE_TOTAL = 256 * 1024 * 1024
+MAX_EVIDENCE_FILES = 256
+MAX_PROTECTED_SCOPES = 128
+MAX_CRITERIA = 512
+RESERVED = {"CON", "PRN", "AUX", "NUL", *(f"COM{i}" for i in range(1, 10)),
+            *(f"LPT{i}" for i in range(1, 10)), "CONIN$", "CONOUT$"}
 
 
 class Blocked(ValueError):
@@ -42,16 +52,20 @@ def commit_id(value):
 
 
 def safe_path(value):
-    return (isinstance(value, str) and bool(value) and
-            not any(c in value for c in ("\\", ":", "\x00")) and
-            all(part not in ("", ".", "..") for part in value.split("/")))
+    if not isinstance(value, str) or not value or len(value) > 1024:
+        return False
+    if any(ord(c) < 32 or ord(c) == 127 or c in '\\:*?"<>|#' for c in value):
+        return False
+    return all(part not in ("", ".", "..") and not part.endswith((".", " "))
+               and part.split(".", 1)[0].upper() not in RESERVED
+               for part in value.split("/"))
 
 
 def load_pinned(path, expected):
     require(is_digest(expected), "invalid external SHA-256 pin")
-    raw = Path(path).read_bytes()
+    raw = read_bounded(path)
     require(digest(raw) == expected, "pinned input digest mismatch")
-    value = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
+    value = decode_json(raw)
     require(isinstance(value, dict), "pinned input must be an object")
     return value
 
@@ -62,13 +76,35 @@ def git(repo, *args):
            if not key.startswith("GIT_")}
     env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
                GIT_NO_REPLACE_OBJECTS="1", GIT_OPTIONAL_LOCKS="0")
-    result = subprocess.run(
+    # Bound captured stdout before allocating arbitrary candidate tree output.
+    with subprocess.Popen(
         ["git", "--no-replace-objects", "-C", str(repo), *args],
-        env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-        check=False, timeout=30
-    )
-    require(result.returncode == 0, f"Git check failed: {args[0]}")
-    return result.stdout
+        env=env, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL
+    ) as process:
+        output = []
+        errors = []
+
+        def capture():
+            try:
+                output.append(process.stdout.read(MAX_GIT_OUTPUT + 1))
+            except OSError as exc:
+                errors.append(exc)
+
+        reader = threading.Thread(target=capture, daemon=True)
+        reader.start()
+        reader.join(30)
+        if reader.is_alive():
+            process.kill()
+            process.wait(timeout=5)
+            reader.join(5)
+            raise Blocked("Git output timeout")
+        if errors or not output or len(output[0]) > MAX_GIT_OUTPUT:
+            if process.poll() is None:
+                process.kill()
+            process.wait(timeout=5)
+            raise Blocked("Git output exceeds budget or is unreadable")
+        require(process.wait(timeout=5) == 0, f"Git check failed: {args[0]}")
+        return output[0]
 
 
 def tree(repo, revision):
@@ -101,7 +137,7 @@ def protected_snapshot(entries, scopes):
 
 
 def check_oracles(repo, base, candidate, scopes):
-    require(isinstance(scopes, list) and bool(scopes) and
+    require(isinstance(scopes, list) and 0 < len(scopes) <= MAX_PROTECTED_SCOPES and
             all(safe_path(s) for s in scopes), "invalid protected paths")
     require(len(set(scopes)) == len(scopes), "duplicate protected scope")
     old = tree(repo, base)
@@ -112,7 +148,8 @@ def check_oracles(repo, base, candidate, scopes):
 
 
 def criterion_map(items):
-    require(isinstance(items, list) and bool(items), "missing contract criteria")
+    require(isinstance(items, list) and 0 < len(items) <= MAX_CRITERIA,
+            "missing or oversized contract criteria")
     result = {}
     for item in items:
         require(isinstance(item, dict), "invalid criterion")
@@ -167,7 +204,7 @@ def evidence_refs(record):
     return paths
 
 
-def file_digest(root, name):
+def evidence_digest(root, name, budget):
     require(safe_path(name), "unsafe evidence path")
     # Root must be a trusted, stable staging directory, not builder-writable.
     root = Path(root).resolve(strict=True)
@@ -178,11 +215,22 @@ def file_digest(root, name):
         require(not current.is_symlink(), "symlink evidence rejected")
     require(current.resolve(strict=True).is_relative_to(root) and current.is_file(),
             "evidence is not a regular file inside root")
+    limit = min(MAX_EVIDENCE_FILE, budget)
     h = hashlib.sha256()
-    with current.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+    size = 0
+    with regular_input(current, limit) as stream:
+        while True:
+            chunk = stream.read(min(1024 * 1024, limit - size + 1))
+            if not chunk:
+                break
+            size += len(chunk)
+            require(size <= limit, "evidence exceeds byte budget")
             h.update(chunk)
-    return h.hexdigest()
+    return h.hexdigest(), size
+
+
+def file_digest(root, name):
+    return evidence_digest(root, name, MAX_EVIDENCE_FILE)[0]
 
 
 def verify(*, contract_path, contract_sha256, receipt_path, receipt_sha256,
@@ -195,9 +243,9 @@ def verify(*, contract_path, contract_sha256, receipt_path, receipt_sha256,
             "receipt is for a different candidate")
     require(receipt.get("contract_sha256") == contract_sha256,
             "receipt is for a different contract")
-    raw = Path(record_path).read_bytes()
+    raw = read_bounded(record_path)
     require(receipt.get("record_sha256") == digest(raw), "record digest mismatch")
-    record = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
+    record = decode_json(raw)
     errors = validate(record)
     require(not errors, "structural gate: " + "; ".join(errors))
     require(record.get("artifact_id") == receipt.get("artifact_id"),
@@ -209,10 +257,15 @@ def verify(*, contract_path, contract_sha256, receipt_path, receipt_sha256,
     manifest = receipt.get("evidence")
     require(isinstance(manifest, dict) and bool(paths) and set(manifest) == paths,
             "evidence manifest does not match referenced files")
+    require(len(paths) <= MAX_EVIDENCE_FILES, "too many evidence files")
+    require(len({p.casefold() for p in paths}) == len(paths),
+            "case-colliding evidence paths")
+    remaining = MAX_EVIDENCE_TOTAL
     for path, expected in manifest.items():
         require(is_digest(expected), "invalid evidence digest")
-        require(file_digest(evidence_root, path) == expected,
-                "evidence content changed: " + path)
+        actual, size = evidence_digest(evidence_root, path, remaining)
+        require(actual == expected, "evidence content changed: " + path)
+        remaining -= size
 
 
 def main(argv=None):
