@@ -18,7 +18,8 @@
 
 - [x] Add contract traceability, protected Git oracle comparison, evidence-byte checks and externally pinned receipts.
 - [x] Add synthetic adversarial tests and document trusted-caller assumptions.
-- [ ] Execute all tests and record exact CI evidence on hardened revision.
+- [x] Execute all 35 tests and record exact CI evidence on implementation revision 6116b86 in HANDOFF.md.
+- [ ] Confirm final documentation-only head CI and independent review before promotion.
 - [ ] Extend adversarial coverage (including resource limits, malformed inputs and independent runner boundaries).
 - [ ] Design optional trusted-runner integration; prove real isolation and receipt issuance in a controlled pilot.
 - [ ] Add state/recovery and executable budgets by reusing consumer orchestration where available.

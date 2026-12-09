@@ -35,4 +35,17 @@ The documentation-only evidence commit does not alter the validator or test file
 
 ## Hardened increment — 2026-12-09
 
-Implementation commit 77abf3d adds a separate optional CLI for pinned contract and receipt comparison, protected Git oracle tree integrity, and evidence digest validation. Existing structural checks are preserved. The 20 new fixture tests cover policy and evidence tampering, stale revision, missing files and path escapes; execution is pending at this point. See references/trusted-verification.md for trust assumptions and command usage. No trusted issuer or consumer runner is deployed; actual product checks, reviewer authenticity, safe staging and externally managed pins remain external obligations. Keep PR #8 draft. Do not alter main, development, permissions, release or consumer automation settings.
+Implementation commit 77abf3d adds a separate optional CLI for pinned contract and receipt comparison, protected Git oracle tree integrity, and evidence digest validation. Existing structural checks are preserved. The 20 new fixture tests cover policy and evidence tampering, stale revision, missing files and path escapes; execution passed on implementation revision 6116b86. See references/trusted-verification.md for trust assumptions and command usage. No trusted issuer or consumer runner is deployed; actual product checks, reviewer authenticity, safe staging and externally managed pins remain external obligations. Keep PR #8 draft. Do not alter main, development, permissions, release or consumer automation settings.
+
+### Hardened verification record
+
+Tested implementation revision: `6116b86f22035a2d3b1c46f00393fd5a8c453ad2`. The previous v2 head 2a08363 also passed its three workflows. Local network check `git ls-remote https://github.com/Neguchads/spec-to-proof.git refs/heads/feat/proof-v2` exited 128 because github.com could not resolve; no local test run is claimed for this increment.
+
+| Check | Observed | Status |
+| --- | --- | --- |
+| [Documentation integrity and regression suite](https://github.com/Neguchads/spec-to-proof/actions/runs/48377591578) | Job 148566469710: python3 -m unittest discover -s tests -v; Ran 35 tests in 0.605s; OK (15 existing + 20 new; no skips reported) | Passed |
+| [Workflow security](https://github.com/Neguchads/spec-to-proof/actions/runs/48377591597) | Completed success | Passed |
+| [Advanced quality](https://github.com/Neguchads/spec-to-proof/actions/runs/48377592927) | Completed success; docs profile | Passed |
+| Independent trusted receipt issuance, protected runner deployment, fresh-host agent evaluations | No independent infrastructure or execution established | Unverified |
+
+The evidence record commit changes only documentation; check its final CI separately. The CLI depends on a trusted caller, Git object store and stable read-only staging. It does not cryptographically authenticate a reviewer, execute or attest product checks, protect omitted oracle dependencies, enforce process/resource budgets, or deploy the trusted boundary. Next: test resource exhaustion, malformed inputs and isolated runner integration, then a controlled consumer pilot. Rollback: revert the hardened commits; no external state migration is required.
