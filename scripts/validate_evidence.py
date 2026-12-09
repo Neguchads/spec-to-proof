@@ -46,6 +46,8 @@ def validate(record):
         member(kind, KINDS) for kind in required
     )
     require(valid_required, "invalid required_reviews")
+    if valid_required:
+        require(len(set(required)) == len(required), "duplicate required review kind")
     required = set(required) if valid_required else set()
     if mode == "strict":
         required.update({"artifact", "technical"})
@@ -66,11 +68,11 @@ def validate(record):
             errors.append(f"{label}: not an object")
             continue
         cid = item.get("id")
-        if nonempty(cid):
+        if nonempty(cid) and cid == cid.strip():
             require(cid not in seen, f"{label}: duplicate criterion ID")
             seen.add(cid)
         else:
-            errors.append(f"{label}: missing criterion ID")
+            errors.append(f"{label}: missing or noncanonical criterion ID")
         mandatory = item.get("required")
         status = item.get("status")
         require(type(mandatory) is bool, f"{label}: required must be boolean")
@@ -131,11 +133,11 @@ def validate(record):
             errors.append(f"{label}: not an object")
             continue
         fid = item.get("id")
-        if nonempty(fid):
+        if nonempty(fid) and fid == fid.strip():
             require(fid not in finding_ids, f"{label}: duplicate finding ID")
             finding_ids.add(fid)
         else:
-            errors.append(f"{label}: missing finding ID")
+            errors.append(f"{label}: missing or noncanonical finding ID")
         severity = item.get("severity")
         status = item.get("status")
         require(member(severity, SEVERITIES), f"{label}: invalid severity")

@@ -140,6 +140,23 @@ class GateTests(unittest.TestCase):
                 path.write_text(json.dumps(record()), encoding="utf-8")
                 self.assertEqual(main([str(path)]), 0)
 
+    def test_duplicate_required_reviews_rejected(self):
+        r = record()
+        r["required_reviews"] = ["human", "human"]
+        r["reviews"] = [review("human")]
+        self.assertIn("duplicate required review kind", validate(r))
+
+    def test_noncanonical_criterion_id_rejected(self):
+        r = record()
+        r["criteria"][0]["id"] = " C01 "
+        self.assertTrue(validate(r))
+
+    def test_noncanonical_finding_id_rejected(self):
+        r = record()
+        r["findings"] = [{"id": " F01 ", "severity": "minor", "status": "deferred",
+                          "evidence": ["fixture"], "disposition": "accepted"}]
+        self.assertTrue(validate(r))
+
 
 if __name__ == "__main__":
     unittest.main()

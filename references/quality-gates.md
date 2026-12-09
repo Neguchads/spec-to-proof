@@ -29,3 +29,5 @@ The tool exits 0 for structural pass, 1 for blocked/inconsistent records, and 2 
 ## Optional hardened checks
 
 Use [trusted verification](trusted-verification.md) to compare against an externally pinned contract and receipt and verify protected Git oracle trees and evidence bytes. The structural CLI remains backward-compatible. Neither CLI authenticates a self-issued receipt or proves runtime behavior.
+
+Criterion and finding IDs must be nonempty and free of leading/trailing whitespace. Duplicate declared required review kinds are rejected, consistent with the hardened contract gate.

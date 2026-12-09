@@ -63,7 +63,8 @@ def score(plan, report, plan_pin):
         require(key in expected and key not in seen, "duplicate or unexpected run cell")
         seen.add(key)
         session = row.get("session_id")
-        require(name(session) and session not in sessions, "missing or reused session ID")
+        require(name(session) and session == session.strip() and session not in sessions,
+                "missing, noncanonical or reused session ID")
         sessions.add(session)
         spec = scenarios[sid]
         require(row.get("configuration_sha256") == plan["configuration_sha256"]

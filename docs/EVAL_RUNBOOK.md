@@ -24,3 +24,5 @@ python3 scripts/score_agent_evals.py --plan-path PLAN --plan-sha256 PIN \
 ```
 
 Do not publish private transcripts, keys, ROMs or save data. A plan or report written by the builder is not independent evidence. The scoring tool cannot authenticate sessions, observers, receipts or evidence, or prove completeness of owner-selected scenarios. The owner must approve the matrix and compare actual rates/overhead before release. No Codex executable, subagent interface or authorized independent API execution was available in the authoring host; therefore real comparative measurements and reviews remain blocked.
+
+Session identifiers must be nonempty canonical strings (no surrounding whitespace). This prevents accidental aliasing; only the independent observer can authenticate actual session identity.

@@ -83,3 +83,8 @@ class EvalTests(unittest.TestCase):
         self.report["plan_sha256"] = "0" * 64
         with self.assertRaisesRegex(Blocked, "plan identity"):
             self.run_score()
+
+    def test_whitespace_session_id_rejected(self):
+        self.report["runs"][-1]["session_id"] = " " + self.report["runs"][0]["session_id"]
+        with self.assertRaisesRegex(Blocked, "noncanonical"):
+            self.run_score()

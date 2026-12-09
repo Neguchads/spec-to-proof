@@ -30,10 +30,10 @@ def validate(d):
     t = d["tests"]
     need(all(type(t[k]) is int and t[k] >= 0 for k in ("passed", "failed", "skipped")),
          "invalid test counts")
-    need(len(d["history"]) == 10 and d["history"][-1]["passed"] == t["passed"]
+    need(1 <= len(d["history"]) <= 256 and d["history"][-1]["passed"] == t["passed"]
          and d["history"][-1]["run"] == t["run"], "history/snapshot mismatch")
-    need(all(type(x["passed"]) is int and 0 <= x["passed"] <= 120
-             for x in d["history"]), "chart range exceeded; revise chart")
+    need(all(type(x["passed"]) is int and 0 <= x["passed"] <= 1000000
+             for x in d["history"]), "invalid historical count")
     need(len(d["workflows"]) == 3 and len({x["run"] for x in d["workflows"]}) == 3
          and t["run"] in {x["run"] for x in d["workflows"]}, "invalid workflow set")
     need(len(d["release_gates"]) == 5 and all(x["status"] == "unverified"
@@ -89,13 +89,17 @@ def render(d):
     body = (rect(0, 0, 840, 315, "#101b2b", 12)
             + txt(22, 29, "OBSERVED REGRESSION SUITE GROWTH", 13, "#62d9c0", 700)
             + txt(22, 49, "Passed test methods per milestone, not code coverage", 12, "#a9bad0"))
-    for n in (0, 40, 80, 120):
-        y = 245 - n * 165 // 120
+    # Preserve full history in JSON; show the latest ten entries without clipping.
+    history = d["history"][-10:]
+    step = max(40, ((max(m["passed"] for m in history) + 119) // 120) * 40)
+    ceiling = 3 * step
+    for n in (0, step, 2 * step, ceiling):
+        y = 245 - n * 165 // ceiling
         body += f'<line x1="42" y1="{y}" x2="818" y2="{y}" stroke="#2a3b50" stroke-width="1"/>'
         body += txt(9, y+4, n, 10, "#a9bad0")
-    for i, m in enumerate(d["history"]):
-        x, h = 55 + i * 77, m["passed"] * 165 // 120
-        body += (rect(x, 245-h, 44, h, "#39c6aa" if i == len(d["history"])-1 else "#426987", 4)
+    for i, m in enumerate(history):
+        x, h = 55 + i * 77, m["passed"] * 165 // ceiling
+        body += (rect(x, 245-h, 44, h, "#39c6aa" if i == len(history)-1 else "#426987", 4)
                  + txt(x, 238-h, m["passed"], 12, "#f2f6fc", 700)
                  + txt(x, 263, m["label"], 10, "#a9bad0"))
     body += txt(22, 295, f'Snapshot {d["observed_on"]}  |  {d["tested_revision"][:7]}  |  Source: GitHub Actions',

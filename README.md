@@ -114,6 +114,8 @@ python3 scripts/validate_evidence.py path/to/evidence.json
 
 The optional hardened CLI also compares a separately pinned contract and receipt, protected Git oracle trees, and actual evidence-file hashes. See the trust model above; this is not an independent runner or signature service.
 
+The minimal skill installation includes only SKILL.md and references; optional Python tools are run from a repository checkout. Experimental development integration is not a stable release or approval to use the reference runtime as a production sandbox.
+
 A structural pass checks declarations only. Runtime evidence, authentic reviewer independence, and actual host behavior must be checked separately.
 
 ## Use with existing skills

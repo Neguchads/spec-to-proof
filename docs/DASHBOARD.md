@@ -26,7 +26,7 @@ Reference implementation: 16/17, including documented protocols and experimental
 ## Update procedure
 
 1. Inspect exact revision and actual completed run/job logs. Record observed counts, skips, failures and evidence URLs in status.json, update README snapshot and audit/handoff.
-2. Adjust the chart range/history shape deliberately if new milestones exceed the present fixed layout. Preserve historical evidence.
+2. Preserve up to 256 historical milestone entries; the chart displays the latest ten and scales its vertical range to the observed counts. Never replace an earlier recorded outcome with an invented one.
 3. Run `python3 scripts/render_dashboard.py` to regenerate assets; run `python3 scripts/render_dashboard.py --check` to verify deterministic output. CI checks committed assets without writes.
 4. Do not use candidate-controlled dashboard data as approval. Independent reviewers and owner must evaluate the actual gates separately. Do not expose secrets or private logs.
 
