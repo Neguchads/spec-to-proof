@@ -72,5 +72,8 @@ See docs/COMPONENT_AUDIT.md for the complete component matrix and promotion chec
 
 - [x] Confirm all three workflows on c722b35.
 - [x] Integrate pinned receipt verification with atomic journal promotion and deadline accounting.
-- [ ] Run integration fixtures; record actual CI evidence.
+- [x] Run 109 tests at f9ab972, including seven receipt-to-state integration fixtures.
 - [ ] Authenticate and deploy the issuer/supervisor in a separate trusted host before consumer or Strict promotion.
+
+- [x] Author a fixed container capability/deadline/cleanup probe in disposable CI.
+- [ ] Confirm container fixture execution and independently review the deployment boundary.

@@ -107,3 +107,7 @@ Implementation revision `41ff134435ba400bad7451a08ac5cb1cabace82d`: [documentati
 ## Receipt promotion increment
 
 Parent c722b35 passed documentation, security and advanced quality. The bridge derives candidate and approved contract from externally pinned task state, validates evidence/receipt before CAS append, and accounts for elapsed time. Seven integration tests use actual disposable Git blobs and journal writes. CI pending. External issuer authentication and real runtime/review proof remain caller obligations; no Codex CLI, independent agent tool or Docker/Podman available locally; GitHub DNS failed for local clone. No merge or consumer changes.
+
+### Integrated pilot verification and container increment
+
+Revision f9ab9726a6ecf62964997731c8b9fd7c51c8ea28: [documentation CI](https://github.com/Neguchads/spec-to-proof/actions/runs/48389195727), job 148607978530, 109 tests in 1.458s, OK. [Security](https://github.com/Neguchads/spec-to-proof/actions/runs/48389196092) and [advanced quality](https://github.com/Neguchads/spec-to-proof/actions/runs/48389196677) passed. Added controlled Docker scratch-image fixture; execution pending. Local Docker unavailable. Candidate CI has read-only contents token and checkout without persisted credentials, but is not a separately administered trusted runner. Do not use fixture to run arbitrary candidate programs.

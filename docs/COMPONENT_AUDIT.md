@@ -59,4 +59,8 @@ Self-audit: replay did not durably store transitions or prevent stale concurrent
 
 ## Receipt promotion integration
 
-Self-audit: the low-level journal writer accepts trusted declarations but did not itself bind a verified event to actual receipt validation. Added an optional bridge which gets candidate and contract identity from pinned state, checks evidence, and uses CAS before promotion; it includes bridge elapsed accounting. This reduces accidental bypass, not an authentication boundary. Seven real disposable Git fixture tests authored; CI pending. Final parent c722b35 passed all three workflows.
+Self-audit: the low-level journal writer accepts trusted declarations but did not itself bind a verified event to actual receipt validation. Added an optional bridge which gets candidate and contract identity from pinned state, checks evidence, and uses CAS before promotion; it includes bridge elapsed accounting. This reduces accidental bypass, not an authentication boundary. Seven real disposable Git fixture tests passed: revision f9ab972, job 148607978530, 109 tests in 1.458s, OK; all three workflows passed. Final parent c722b35 passed all three workflows.
+
+## Container capability increment
+
+Self-audit: the namespace fixture did not exercise a mature container runtime and cleanup. Added a fixed scratch-image Docker probe to disposable Linux CI, with inspected resource/privilege settings, denial behavior and a hanging parent/child fixture. CI pending. This is not a consumer deployment, independent approval or arbitrary-code sandbox.
