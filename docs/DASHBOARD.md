@@ -31,3 +31,7 @@ Reference implementation: 16/17, including documented protocols and experimental
 4. Do not use candidate-controlled dashboard data as approval. Independent reviewers and owner must evaluate the actual gates separately. Do not expose secrets or private logs.
 
 SVG cards use accessible titles and Markdown alt text; links point to local references. A textual audit remains available for clients that do not render images.
+
+## Renderer verification
+
+Dashboard implementation `0115225440ca3eda90ebf6d8f674a666076e5fdb`: [CI](https://github.com/Neguchads/spec-to-proof/actions/runs/48391994777), job 148618084051, reported 119 tests in 1.761s, OK, successful controlled container fixture and `Dashboard: 19 deterministic assets; snapshot is not release approval.` Security and advanced-quality workflows also passed. The dashboard deliberately retains its original f701c78 evidence snapshot; this separate renderer check does not silently change historical data. Actual GitHub UI rendering and independent review remain unverified.
