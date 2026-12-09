@@ -53,5 +53,10 @@
 - [x] Add a runnable dependency-free CLI starter and planning-only task map.
 - [x] Audit all 17 components and run 82 tests on bootstrap revision bc15319; six new smoke/plan tests passed.
 - [x] Add optional structured memory validation and proposed real lesson.
-- [ ] Verify memory suite and example in CI; obtain independent review of new gates.
+- [x] Verify 93 tests and memory example on revision 5686bc2; all three workflows passed.
+- [ ] Obtain independent review of new gates.
 - [ ] Deploy trusted runtime, state and reviewer boundaries in an approved pilot; execute comparative agent evals before release.
+
+- [x] Run controlled Linux runtime fixture; record observed output and exact local source hashes.
+- [x] Prepare separate independent review lanes and clean-session eval handoff.
+- [ ] Verify published probe blob identity; deploy and review real consumer runtime isolation and trusted issuer (not established by the fixture).

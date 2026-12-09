@@ -15,7 +15,7 @@ Parent audited: 5376fb2badcc44af7b87dc156a9ed2cc52a94feb. Prior CI: 76 fixture t
 | Resource Protection | Bounded JSON/Git/evidence, deadline checks | Host-wide resource/process limits |
 | Adversarial Testing | Synthetic negative fixtures | Independent and real runtime escape testing |
 | Data-only Verification Runner | 10 fixture tests, actual Git blob inspection | Trusted deployment |
-| Runtime Isolation | Not deployed | Isolated execution of candidate with external authority, no secrets |
+| Runtime Isolation | Controlled local Linux fixture passed; no arbitrary candidate execution | Independently deployed mature runtime, enforced process-tree limits and issuer boundary |
 | Persistent State Machine | 17 replay tests plus deadline cases | Durable concurrency-safe host store, authenticated events |
 | Circuit Breaker | Replay policy and budgets | Host stops running work, preserves state |
 | Context Optimization | Compact core, selective references | Matched agent evals |
@@ -36,4 +36,8 @@ Bootstrap revision bc15319 passed all three workflows; documentation job 1485962
 
 ## Error-memory increment
 
-Self-audit: a prose-only memory can accumulate duplicate and unapproved lessons. Added an optional canonical JSON validator with normalized fingerprints, status checks and acyclic supersession; records still require external owner review. One real depth-limit lesson remains proposed pending review. Eleven new fixture tests and example validation are pending CI. Existing Markdown conventions remain supported.
+Self-audit: a prose-only memory can accumulate duplicate and unapproved lessons. Added an optional canonical JSON validator with normalized fingerprints, status checks and acyclic supersession; records still require external owner review. One real depth-limit lesson remains proposed pending review. Memory revision 5686bc2 passed all three workflows; documentation job 148597732302 logged 93 tests in 1.376s, OK, and validated the example declaration. See [CI](https://github.com/Neguchads/spec-to-proof/actions/runs/48386332979). Existing Markdown conventions remain supported.
+
+## Runtime probe and reviewer handoff
+
+Self-audit: the prior data-only pilot did not exercise runtime controls. A fixed local Linux fixture ran with private namespaces, read-only root, dropped capabilities and installed limits. Fourteen observations passed, exit 0; exact local blob IDs and output are recorded in RUNTIME_PROBE.md. No arbitrary candidate code, real consumer runtime or independent issuer was tested. Separate review lanes are prepared in REVIEW_HANDOFF.md but not executed; no independent agent facility is available. Reconcile published blob identity and CI before promotion.

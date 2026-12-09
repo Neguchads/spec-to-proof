@@ -69,3 +69,5 @@ Start with an authorized isolated fixture and independently controlled inputs. T
 ## Resource limits
 
 The candidate CLI rejects JSON inputs over 4 MiB or 64 nesting levels, non-finite JSON numbers, duplicate keys, invalid Unicode and nonregular/symlink/hard-linked inputs. Git captured output is bounded to 16 MiB per call, with a read timeout; protected scopes are limited to 128 and criteria to 512. Evidence is limited to 256 files, 64 MiB per file and 256 MiB total. Portable paths reject traversal, control characters, reserved Windows names, fragments and case-colliding evidence references. These limits are conservative defaults, not a general sandbox. Trusted staging and host-enforced total CPU, memory, disk and process limits remain mandatory. Larger legitimate workloads require a reviewed policy change, not a silent bypass.
+
+For a controlled host capability experiment, see docs/RUNTIME_PROBE.md in the source repository. It executes a fixed trusted Linux fixture only; do not use it as a general candidate sandbox or independent approval.
