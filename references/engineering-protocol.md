@@ -37,3 +37,7 @@ For multi-session work, reuse the consumer state store or the optional [task rep
 ## Completion
 
 All required criteria and reviews must pass on the same artifact identity. Open critical/moderate findings block completion; minor findings need a disposition. Explicitly disclose missing capabilities, substituted environments, residual risks and deviations. Preserve local evidence by default and follow project branch/PR/release policy.
+
+## Context discipline
+
+Load only the applicable reference for the current workflow; do not concatenate all references into the prompt. Prefer the existing AGENTS.md map, approved contract, relevant error entries and latest handoff/journal over repeating repository information. Ask about material choices only, preserve scope and use specialist skills only when their stage adds value. After a lengthy or interrupted increment, reconcile the candidate revision and trusted state before resuming. Do not infer that a shorter skill improves agent quality until matched fresh-host evaluation measures it.

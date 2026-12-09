@@ -6,6 +6,7 @@ import stat
 from contextlib import contextmanager
 
 MAX_JSON_BYTES = 4 * 1024 * 1024
+MAX_JSON_DEPTH = 64
 
 
 def unique_object(pairs):
@@ -58,6 +59,26 @@ def read_bounded(path, limit=MAX_JSON_BYTES):
 
 
 def decode_json(raw):
+    # Scan nesting before parsing; brackets inside JSON strings are not structural.
+    depth = 0
+    in_string = False
+    escaped = False
+    for byte in raw:
+        if in_string:
+            if escaped:
+                escaped = False
+            elif byte == 92:
+                escaped = True
+            elif byte == 34:
+                in_string = False
+        elif byte == 34:
+            in_string = True
+        elif byte in (91, 123):
+            depth += 1
+            if depth > MAX_JSON_DEPTH:
+                raise ValueError("JSON nesting exceeds depth budget")
+        elif byte in (93, 125):
+            depth -= 1
     try:
         value = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object,
                            parse_constant=reject_constant, parse_float=finite_float)

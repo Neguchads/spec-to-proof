@@ -69,3 +69,7 @@ Implementation revision 87ae9a2757de35e0acba50d62415fb2b8f956c7b: [documentation
 ## Consolidation increment
 
 The previous head 03bcaf7 passed all three CI workflows. Added shared bounded strict JSON reader, per-command Git output and evidence byte/count limits, regular single-link input checks, portable path restrictions, and deadline transition validation. Thirteen new test methods cover input bounds and deadline handling; CI execution pending. Limits do not replace trusted staging or process isolation. No consumer projects, permissions or release changes.
+
+### Failed attempt and correction
+
+Consolidation revision a62b1e21 failed [documentation CI](https://github.com/Neguchads/spec-to-proof/actions/runs/48384726988), job 148591960321: 75 tests, one failure in test_nested_json. The parser accepted 5000 levels on the CI interpreter; relying on a RecursionError is not a portable depth limit. Added a string-aware pre-parse nesting bound (64), boundary regression test and explicit Git exit timeout cleanup. Also condensed SKILL.md and moved optional context discipline guidance into the engineering reference. No behavioral benefit is claimed without fresh-host evals. Rerun required.

@@ -43,3 +43,6 @@
 - [x] Tighten deadline transition handling and add regression cases.
 - [ ] Verify consolidation suite and record evidence.
 - [ ] Independently review and exercise real runtime isolation, trusted issuance and host supervision.
+
+- [x] Condense core instructions and preserve reference-based routing; compare behavior before promotion.
+- [x] Fix observed nested JSON parser failure with explicit depth bound and regression test.

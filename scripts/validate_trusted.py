@@ -103,7 +103,13 @@ def git(repo, *args):
                 process.kill()
             process.wait(timeout=5)
             raise Blocked("Git output exceeds budget or is unreadable")
-        require(process.wait(timeout=5) == 0, f"Git check failed: {args[0]}")
+        try:
+            status = process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait(timeout=5)
+            raise Blocked("Git exit timeout")
+        require(status == 0, f"Git check failed: {args[0]}")
         return output[0]
 
 

@@ -83,3 +83,10 @@ class InputBoundsTests(unittest.TestCase):
         with patch("scripts.validate_trusted.MAX_GIT_OUTPUT", 4):
             with self.assertRaisesRegex(Blocked, "output"):
                 git(self.root, "--version")
+
+    def test_depth_limit_and_quoted_brackets(self):
+        self.assertEqual(decode_json(b'{"x":"' + b"[" * 200 + b'"}')["x"],
+                         "[" * 200)
+        decode_json(b"[" * 64 + b"]" * 64)
+        with self.assertRaisesRegex(ValueError, "depth budget"):
+            decode_json(b"[" * 65 + b"]" * 65)
