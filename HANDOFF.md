@@ -68,8 +68,18 @@ Implementation revision 87ae9a2757de35e0acba50d62415fb2b8f956c7b: [documentation
 
 ## Consolidation increment
 
-The previous head 03bcaf7 passed all three CI workflows. Added shared bounded strict JSON reader, per-command Git output and evidence byte/count limits, regular single-link input checks, portable path restrictions, and deadline transition validation. Thirteen new test methods cover input bounds and deadline handling; CI execution pending. Limits do not replace trusted staging or process isolation. No consumer projects, permissions or release changes.
+The previous head 03bcaf7 passed all three CI workflows. Added shared bounded strict JSON reader, per-command Git output and evidence byte/count limits, regular single-link input checks, portable path restrictions, and deadline transition validation. Thirteen new test methods initially covered input bounds and deadline handling; an additional depth boundary regression test was added after the initial failure. Limits do not replace trusted staging or process isolation. No consumer projects, permissions or release changes.
 
 ### Failed attempt and correction
 
 Consolidation revision a62b1e21 failed [documentation CI](https://github.com/Neguchads/spec-to-proof/actions/runs/48384726988), job 148591960321: 75 tests, one failure in test_nested_json. The parser accepted 5000 levels on the CI interpreter; relying on a RecursionError is not a portable depth limit. Added a string-aware pre-parse nesting bound (64), boundary regression test and explicit Git exit timeout cleanup. Also condensed SKILL.md and moved optional context discipline guidance into the engineering reference. No behavioral benefit is claimed without fresh-host evals. Rerun required.
+
+### Consolidation verification
+
+Tested implementation revision: `1f94308b841d5f73451c6f5651a4b86c3503f72f`. Job 148592985935 logged `Ran 76 tests in 0.977s`, `OK` (62 earlier tests plus 14 new). No local execution is claimed. The initial 75-test run failed one depth case; the corrected revision passed the full suite.
+
+- [Workflow security (zizmor)](https://github.com/Neguchads/spec-to-proof/actions/runs/48385009062): completed/success.
+- [Advanced quality — fuzzing and benchmarks](https://github.com/Neguchads/spec-to-proof/actions/runs/48385009492): completed/success.
+- [Documentation integrity](https://github.com/Neguchads/spec-to-proof/actions/runs/48385009045): completed/success.
+
+Core SKILL.md was reduced from 90 to 51 lines and 12,164 to 6,108 characters (connector text measurement). This is a size measurement, not a token or behavioral improvement claim. Fixed limits are conservative candidate decisions. Trusted stable staging, authenticated externally pinned receipts, host process supervision, consumer integration and independent review remain unverified. No general runtime worker deployed. Confirm final documentation-only head CI separately. Next: independent trust-boundary review and a real isolated runtime pilot, then comparative fresh-host evals. No merge or release.

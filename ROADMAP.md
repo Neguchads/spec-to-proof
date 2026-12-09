@@ -41,7 +41,7 @@
 
 - [x] Bound JSON ingestion, Git captured output and evidence size/count; reject nonregular inputs and nonportable evidence paths.
 - [x] Tighten deadline transition handling and add regression cases.
-- [ ] Verify consolidation suite and record evidence.
+- [x] Verify corrected consolidation suite: 76 tests passed at 1f94308; record failure/correction and CI evidence in HANDOFF.md.
 - [ ] Independently review and exercise real runtime isolation, trusted issuance and host supervision.
 
 - [x] Condense core instructions and preserve reference-based routing; compare behavior before promotion.
