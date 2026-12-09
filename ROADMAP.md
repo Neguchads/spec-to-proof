@@ -76,4 +76,9 @@ See docs/COMPONENT_AUDIT.md for the complete component matrix and promotion chec
 - [ ] Authenticate and deploy the issuer/supervisor in a separate trusted host before consumer or Strict promotion.
 
 - [x] Author a fixed container capability/deadline/cleanup probe in disposable CI.
-- [ ] Confirm container fixture execution and independently review the deployment boundary.
+- [x] Confirm fixed Docker fixture and deadline cleanup on 067d1fe; all three workflows passed.
+- [ ] Independently review/deploy the trusted runtime boundary.
+
+- [x] Add executable evaluation matrix scoring and separate clean-session runbook.
+- [x] Audit actual existing CDOS ROM-free save interoperability evidence read-only; record scope and limitations.
+- [ ] Verify evaluation scoring fixture tests; run actual clean agent sessions and consumer runtime under existing governance.

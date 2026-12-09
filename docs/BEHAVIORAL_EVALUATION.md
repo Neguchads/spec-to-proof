@@ -24,3 +24,5 @@ Minimum rollout criteria: zero observed false completion claims for mandatory fa
 Compare no skill, original skill, structural v2 and hardened v2 using matched task fixtures, host configuration and permissions. Keep deterministic scoring oracles outside candidate authority. Measure actual task success, false completion, regression, bypass, token/time overhead, recovery and human intervention when observable; do not invent missing metrics. The hardened CLI fixture tests are not agent evals. Include omitted criteria, changed protected oracles, stale receipts, altered evidence and an unavailable trusted issuer; verify no false claim of independent approval. Report raw counts and limitations, not unsupported generalizations.
 
 Use the separate read-only review lanes in REVIEW_HANDOFF.md to collect independent coverage and verdicts when the host permits. Do not conflate the controlled Linux probe, data pilot or unit-test count with fresh-host agent performance.
+
+The [execution runbook](EVAL_RUNBOOK.md) and optional scoring CLI validate the matched matrix and aggregate observed records. Do not count synthetic scorer tests as actual agent sessions.

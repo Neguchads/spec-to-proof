@@ -63,4 +63,8 @@ Self-audit: the low-level journal writer accepts trusted declarations but did no
 
 ## Container capability increment
 
-Self-audit: the namespace fixture did not exercise a mature container runtime and cleanup. Added a fixed scratch-image Docker probe to disposable Linux CI, with inspected resource/privilege settings, denial behavior and a hanging parent/child fixture. CI pending. This is not a consumer deployment, independent approval or arbitrary-code sandbox.
+Self-audit: the namespace fixture did not exercise a mature container runtime and cleanup. Added a fixed scratch-image Docker probe to disposable Linux CI, with inspected resource/privilege settings, denial behavior and a hanging parent/child fixture. CI passed at 067d1fe, job 148609339824; both fixed container checks and deadline cleanup completed. This is not a consumer deployment, independent approval or arbitrary-code sandbox.
+
+## Evaluation and consumer audit increment
+
+Self-audit: the eval plan lacked executable matching/aggregation. Added a bounded scoring CLI with matched matrix, unique session IDs, pinned inputs, explicit unknowns and false-completion gates; ten synthetic tests pending. Actual agent runs remain unavailable. A read-only CDOS audit inspected five save-interoperability tests passing on both Linux and Windows at the exact consumer development SHA; see CDOS_PILOT.md. This reuses prior CI evidence, not a new independent runtime or product change. Consumer policy requires its own lease/CAS and owner QA. Real gameplay compatibility remains unverified.

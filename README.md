@@ -12,7 +12,7 @@ In Codex, invoke the skill by name:
 
 ## Candidate validation status
 
-See [component audit and promotion checklist](docs/COMPONENT_AUDIT.md), [controlled runtime probe](docs/RUNTIME_PROBE.md) and [independent review/eval handoff](docs/REVIEW_HANDOFF.md). The v2 candidate is not a certified sandbox or a stable release.
+See [component audit and promotion checklist](docs/COMPONENT_AUDIT.md), [controlled runtime probe](docs/RUNTIME_PROBE.md) and [independent review/eval handoff](docs/REVIEW_HANDOFF.md), [evaluation runbook](docs/EVAL_RUNBOOK.md) and [CDOS read-only pilot](docs/CDOS_PILOT.md). The v2 candidate is not a certified sandbox or a stable release.
 
 ## Start a new project
 
