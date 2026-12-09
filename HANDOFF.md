@@ -15,4 +15,20 @@ Base: development at 5557b5263413c9829b149b3d00d4da6eaf5aeaf1. This change exten
 
 ## Verification and next action
 
-Candidate source and unit test cases are authored; actual test execution and fresh-host behavioral evaluation must be recorded before promotion. See ROADMAP.md. Review the diff, run documentation checks and Python unit tests, then execute representative clean-session scenarios. Keep the PR draft until the required gates have evidence. Rollback: revert the candidate commit; no migration or external service is required.
+Candidate structural checks passed at the implementation revision below; fresh-host behavioral evaluation and independent review remain pending. See ROADMAP.md and [behavioral evaluation plan](docs/BEHAVIORAL_EVALUATION.md). Keep PR #8 draft until the required gates have evidence. Rollback: revert the candidate commit; no migration or external service is required.
+
+## Verification record — 2026-12-09
+
+Tested implementation revision: `254d7f12759e9e608027c322aacfa61a35e95f70`. Scope: validator and its synthetic tests, not agent behavior or authenticity of product evidence.
+
+| Check | Observed | Status |
+| --- | --- | --- |
+| Local clone | DNS could not resolve github.com; alternative source reconstruction from connector reads | Limited |
+| Exact file identity | Git blob hashes matched: validator e5910083d586bbd696377e52161a1d56c84e0816; tests 1051d84240d5a9a20787338cca184167406905b1 | Passed |
+| Python 3.13.5: `python3 -m unittest discover -s tests -v` | Ran 15 tests in 0.003s; OK | Passed |
+| [Documentation integrity](https://github.com/Neguchads/spec-to-proof/actions/runs/48374289499) | Required files, merge markers, unit tests; job log: Ran 15 tests in 0.002s; OK | Passed |
+| [Workflow security](https://github.com/Neguchads/spec-to-proof/actions/runs/48374289525) | Workflow conclusion success | Passed |
+| [Advanced quality](https://github.com/Neguchads/spec-to-proof/actions/runs/48374290599) | Workflow conclusion success (docs profile; no product performance claim) | Passed |
+| Fresh-host A/B and independent reviews | No execution or independent approval established | Unverified |
+
+The documentation-only evidence commit does not alter the validator or test files. CI on the new head is a separate check. No product runtime, release, or host behavioral approval is implied.

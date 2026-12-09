@@ -44,6 +44,7 @@ Select Lite, Standard, or Strict assurance based on risk; existing project requi
 - [Error memory](references/error-memory.md)
 - [Independent review](references/independent-review.md)
 - [Quality gate record](references/quality-gates.md)
+- [Fresh-host behavioral evaluation plan](docs/BEHAVIORAL_EVALUATION.md)
 
 The optional Python validator ships in the repository (not required for basic skill installation). From the repository root run:
 

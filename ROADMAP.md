@@ -7,7 +7,8 @@
 
 - [x] Define assurance modes, incremental contract, curated error memory, independent review, and gate semantics.
 - [x] Add a dependency-free structural evidence validator and regression test cases.
-- [ ] Run validator tests and documentation CI on the candidate revision; record actual outputs.
+- [x] Run validator tests and documentation CI on implementation revision 254d7f1; record actual outputs in HANDOFF.md.
+- [ ] Confirm CI on the final PR head before promotion.
 - [ ] Add fresh-host behavioral scenarios and compare v1/v2 on representative tasks.
 - [ ] Validate Strict mode with genuinely independent artifact and technical review, and a missing-review negative case.
 - [ ] Audit upstream provenance before incorporating any externally sourced wording; no Min Kim source text is imported.
