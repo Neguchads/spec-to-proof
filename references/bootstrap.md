@@ -21,7 +21,7 @@ Implement only the smallest working entry point. Confirm the smoke oracle reject
 | Automation/CLI | Real invocation with a disposable fixture and expected exit/output | Invalid input, idempotence, safe failure |
 | Game/recomp | Build, launch and reach a real controllable state | Input, screenshot, frame timing and existing save compatibility |
 
-The [Python CLI starter](../examples/greenfield/python-cli/) demonstrates a runnable smoke test using only Python. Copy it only into a new authorized directory. It is illustrative, not a full app, protected runtime sandbox or verified consumer project.
+The Python CLI starter (`examples/greenfield/python-cli/` in the source repository; copy it separately from the installed skill) demonstrates a runnable smoke test using only Python. Copy it only into a new authorized directory. It is illustrative, not a full app, protected runtime sandbox or verified consumer project.
 
 ## Gate 2 — Work and review
 
@@ -33,4 +33,4 @@ Honor stricter project limits (default candidate policy stops on a repeated fail
 
 ## Before promotion
 
-Audit each increment against the [component gate matrix](../docs/COMPONENT_AUDIT.md). Distinguish implementation, fixture evidence, independent review and deployment. A passing candidate CI does not establish independent acceptance or permit merge/release. The host must provide actual isolation, authenticated receipt issuance, durable state and runtime budget enforcement when required.
+Audit each increment against the component gate matrix (`docs/COMPONENT_AUDIT.md` in the source repository). Distinguish implementation, fixture evidence, independent review and deployment. A passing candidate CI does not establish independent acceptance or permit merge/release. The host must provide actual isolation, authenticated receipt issuance, durable state and runtime budget enforcement when required.

@@ -18,7 +18,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for f in README.md SKILL.md LICENSE references/quick-audit.md references/verification-records.md references/engineering-protocol.md references/error-memory.md references/independent-review.md references/quality-gates.md references/templates/specification.md HANDOFF.md ROADMAP.md scripts/validate_evidence.py tests/test_quality_gates.py scripts/validate_trusted.py tests/test_trusted_gate.py references/trusted-verification.md scripts/run_data_pilot.py tests/test_data_pilot.py references/data-pilot.md scripts/validate_task_state.py tests/test_task_state.py references/task-state.md scripts/bounded_input.py tests/test_input_bounds.py references/bootstrap.md tests/test_bootstrap.py examples/greenfield/python-cli/AGENTS.md examples/greenfield/python-cli/state/tasks.json examples/greenfield/python-cli/state/progress.txt examples/greenfield/python-cli/tests/acceptance/smoke.py; do
+          for f in README.md SKILL.md LICENSE references/quick-audit.md references/verification-records.md references/engineering-protocol.md references/error-memory.md references/independent-review.md references/quality-gates.md references/templates/specification.md HANDOFF.md ROADMAP.md scripts/validate_evidence.py tests/test_quality_gates.py scripts/validate_trusted.py tests/test_trusted_gate.py references/trusted-verification.md scripts/run_data_pilot.py tests/test_data_pilot.py references/data-pilot.md scripts/validate_task_state.py tests/test_task_state.py references/task-state.md scripts/bounded_input.py tests/test_input_bounds.py references/bootstrap.md tests/test_bootstrap.py examples/greenfield/python-cli/AGENTS.md examples/greenfield/python-cli/state/tasks.json examples/greenfield/python-cli/state/progress.txt examples/greenfield/python-cli/tests/acceptance/smoke.py scripts/validate_error_memory.py tests/test_error_memory.py docs/lessons.json docs/COMPONENT_AUDIT.md; do
             test -s "$f" || { echo "Missing or empty: $f" >&2; exit 1; }
           done
       - name: No unresolved merge markers
@@ -29,3 +29,5 @@ jobs:
           fi
       - name: Structural and hardened evidence gate regression tests
         run: python3 -m unittest discover -s tests -v
+      - name: Validate observed lesson structure
+        run: python3 scripts/validate_error_memory.py docs/lessons.json

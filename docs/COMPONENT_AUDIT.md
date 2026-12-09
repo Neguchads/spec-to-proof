@@ -6,7 +6,7 @@ Parent audited: 5376fb2badcc44af7b87dc156a9ed2cc52a94feb. Prior CI: 76 fixture t
 | --- | --- | --- |
 | Specification Contract | Template and pinned comparison | Consumer owner-approved contract |
 | Incremental Execution | Protocol, journal replay | Real host execution and dependency gate |
-| Persistent Error Memory | Curated protocol, starter pointer | Machine-readable dedup/review and actual lessons |
+| Persistent Error Memory | Curated protocol, starter pointer, optional JSON validator and proposed observed depth-limit lesson | Authenticated owner review and regression enforcement |
 | Independent Review Protocol | Separate artifact/technical scopes | Authenticated independent reviewers |
 | Structural Quality Gates | 15 fixture cases | Independent contract coverage |
 | Contract Traceability | Pinned criteria comparison | Owner-controlled policy/pin |
@@ -32,4 +32,8 @@ Parent audited: 5376fb2badcc44af7b87dc156a9ed2cc52a94feb. Prior CI: 76 fixture t
 
 ## Bootstrap increment
 
-New example and six fixture tests are authored; CI not yet observed. The example deliberately exposes no trusted deployment claims. The 30-second target is advisory; destructive reset is prohibited by default. No independent subagent facility was exposed in this host. Run independent artifact and technical reviews in separately authorized sessions when available.
+Bootstrap revision bc15319 passed all three workflows; documentation job 148596279538 logged 82 tests in 1.083s, OK (six new smoke/plan tests). See [CI](https://github.com/Neguchads/spec-to-proof/actions/runs/48385930411). The example deliberately exposes no trusted deployment claims. The 30-second target is advisory; destructive reset is prohibited by default. No independent subagent facility was exposed in this host. Run independent artifact and technical reviews in separately authorized sessions when available.
+
+## Error-memory increment
+
+Self-audit: a prose-only memory can accumulate duplicate and unapproved lessons. Added an optional canonical JSON validator with normalized fingerprints, status checks and acyclic supersession; records still require external owner review. One real depth-limit lesson remains proposed pending review. Eleven new fixture tests and example validation are pending CI. Existing Markdown conventions remain supported.

@@ -87,3 +87,7 @@ Core SKILL.md was reduced from 90 to 51 lines and 12,164 to 6,108 characters (co
 ## Harness-first integration — preflight
 
 Parent 5376fb2 passed all three CI workflows. The owner requested bootstrap-first engineering and per-component audits. New starter uses five planning tasks, concise AGENTS.md, empty confirmed error memory, progress handoff and a real CLI smoke oracle. Do not copy over existing projects or claim owner protection from the example. Blind critic and technical diff review remain separate; 30 seconds is an advisory smoke target; destructive reset is not authorized. No independent subagent tool is available in this host; concurrent tool calls are not independent reviewer approval. Test execution pending.
+
+### Bootstrap verification and memory audit
+
+Bootstrap revision bc153192047a739904d0f54f3f8cc0850ce27f3f: [documentation CI](https://github.com/Neguchads/spec-to-proof/actions/runs/48385930411), job 148596279538, ran 82 tests in 1.083s, OK. [Security](https://github.com/Neguchads/spec-to-proof/actions/runs/48385930486) and [advanced quality](https://github.com/Neguchads/spec-to-proof/actions/runs/48385930969) passed. Self-audit found a gap in memory deduplication and status validation; optional JSON validator and eleven tests added. docs/lessons.json records the observed JSON depth incident with pending owner review; no permanent approval is fabricated. CI must validate this new revision. No independent subagent facility available.
