@@ -24,3 +24,9 @@
 - [ ] Design optional trusted-runner integration; prove real isolation and receipt issuance in a controlled pilot.
 - [ ] Add state/recovery and executable budgets by reusing consumer orchestration where available.
 - [ ] Compare baseline/no skill, v1, v2 and hardened v2 in fresh host sessions; validate overhead, false completion and gate bypass rates.
+
+## Reference runner increment
+
+- [x] Implement bounded, data-only Git oracle execution and receipt lifecycle (no candidate code execution).
+- [ ] Confirm fixture test results on the implementation revision.
+- [ ] Deploy a separately controlled trusted verifier and issuer; general runtime sandbox and review authentication remain pending.

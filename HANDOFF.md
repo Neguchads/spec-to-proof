@@ -49,3 +49,7 @@ Tested implementation revision: `6116b86f22035a2d3b1c46f00393fd5a8c453ad2`. The 
 | Independent trusted receipt issuance, protected runner deployment, fresh-host agent evaluations | No independent infrastructure or execution established | Unverified |
 
 The evidence record commit changes only documentation; check its final CI separately. The CLI depends on a trusted caller, Git object store and stable read-only staging. It does not cryptographically authenticate a reviewer, execute or attest product checks, protect omitted oracle dependencies, enforce process/resource budgets, or deploy the trusted boundary. Next: test resource exhaustion, malformed inputs and isolated runner integration, then a controlled consumer pilot. Rollback: revert the hardened commits; no external state migration is required.
+
+## Reference runner increment
+
+The previous head 10a53147 passed documentation, workflow security and advanced quality CI. Added a reference data-only runner, not a deployed independent service. It reads committed regular Git blobs, compares owner-pinned SHA-256 expectations, records actual observations and issues a completion marker only after integrity validation. It refuses Strict and required reviews. Ten new fixture tests are authored; CI results pending. General runtime isolation and external trust remain required. No consumer projects or permissions changed.

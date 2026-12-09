@@ -45,6 +45,7 @@ Select Lite, Standard, or Strict assurance based on risk; existing project requi
 - [Independent review](references/independent-review.md)
 - [Quality gate record](references/quality-gates.md)
 - [Trusted verification boundary and hardened CLI](references/trusted-verification.md)
+- [Reference data-only runner pilot](references/data-pilot.md)
 - [Fresh-host behavioral evaluation plan](docs/BEHAVIORAL_EVALUATION.md)
 
 The optional Python validator ships in the repository (not required for basic skill installation). From the repository root run:
