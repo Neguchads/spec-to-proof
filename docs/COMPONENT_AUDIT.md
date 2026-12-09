@@ -16,7 +16,7 @@ Parent audited: 5376fb2badcc44af7b87dc156a9ed2cc52a94feb. Prior CI: 76 fixture t
 | Adversarial Testing | Synthetic negative fixtures | Independent and real runtime escape testing |
 | Data-only Verification Runner | 10 fixture tests, actual Git blob inspection | Trusted deployment |
 | Runtime Isolation | Controlled local Linux fixture passed; no arbitrary candidate execution | Independently deployed mature runtime, enforced process-tree limits and issuer boundary |
-| Persistent State Machine | 17 replay tests plus deadline cases | Durable concurrency-safe host store, authenticated events |
+| Persistent State Machine | Replay tests, deadline cases and optional POSIX journal writer | Consumer deployment, authenticated events and host freshness |
 | Circuit Breaker | Replay policy and budgets | Host stops running work, preserves state |
 | Context Optimization | Compact core, selective references | Matched agent evals |
 | Comparative Agent Evals | Scenario plan | Actual clean sessions and independent scoring |
@@ -40,4 +40,8 @@ Self-audit: a prose-only memory can accumulate duplicate and unapproved lessons.
 
 ## Runtime probe and reviewer handoff
 
-Self-audit: the prior data-only pilot did not exercise runtime controls. A fixed local Linux fixture ran with private namespaces, read-only root, dropped capabilities and installed limits. Fourteen observations passed, exit 0; exact local blob IDs and output are recorded in RUNTIME_PROBE.md. No arbitrary candidate code, real consumer runtime or independent issuer was tested. Separate review lanes are prepared in REVIEW_HANDOFF.md but not executed; no independent agent facility is available. Reconcile published blob identity and CI before promotion.
+Self-audit: the prior data-only pilot did not exercise runtime controls. A fixed local Linux fixture ran with private namespaces, read-only root, dropped capabilities and installed limits. Fourteen observations passed, exit 0; exact local blob IDs and output are recorded in RUNTIME_PROBE.md. No arbitrary candidate code, real consumer runtime or independent issuer was tested. Separate review lanes are prepared in REVIEW_HANDOFF.md but not executed; no independent agent facility is available. Published probe blob identities match local execution; all three workflows on 07e396a passed.
+
+## Journal storage increment
+
+Self-audit: replay did not durably store transitions or prevent stale concurrent writes. Added an optional local POSIX writer with lock, CAS, replay-before-write, file and directory fsync and atomic replacement. Explicitly preserve blocked outcomes; reconcile uncertain post-replace errors. Nine new tests authored, pending CI. This is not a distributed database, authenticated event source or host process supervisor.

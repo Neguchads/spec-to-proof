@@ -59,4 +59,7 @@
 
 - [x] Run controlled Linux runtime fixture; record observed output and exact local source hashes.
 - [x] Prepare separate independent review lanes and clean-session eval handoff.
-- [ ] Verify published probe blob identity; deploy and review real consumer runtime isolation and trusted issuer (not established by the fixture).
+- [x] Verify published probe blob identity and CI on 07e396a.
+- [ ] Deploy and review real consumer runtime isolation and trusted issuer (not established by the fixture).
+- [x] Implement optional trusted POSIX journal storage with lock and CAS.
+- [ ] Verify journal fixtures; integrate with existing consumer store and authenticated host observations.
