@@ -10,6 +10,10 @@ In Codex, invoke the skill by name:
 
 > $spec-to-proof Fix the crash when loading a save from the previous release. Use a representative save and verify that the loaded game can advance one turn.
 
+## Candidate validation status
+
+See [component audit and promotion checklist](docs/COMPONENT_AUDIT.md), [controlled runtime probe](docs/RUNTIME_PROBE.md) and [independent review/eval handoff](docs/REVIEW_HANDOFF.md). The v2 candidate is not a certified sandbox or a stable release.
+
 ## Start a new project
 
 Use [harness-first bootstrap](references/bootstrap.md) to prepare the contract, protected smoke oracle, task plan and recovery policy before features. The [Python CLI starter](examples/greenfield/python-cli/) is a runnable minimal example, not a deployed trust boundary.

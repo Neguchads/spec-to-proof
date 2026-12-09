@@ -17,10 +17,10 @@ Parent audited: 5376fb2badcc44af7b87dc156a9ed2cc52a94feb. Prior CI: 76 fixture t
 | Data-only Verification Runner | 10 fixture tests, actual Git blob inspection | Trusted deployment |
 | Runtime Isolation | Controlled local Linux fixture passed; no arbitrary candidate execution | Independently deployed mature runtime, enforced process-tree limits and issuer boundary |
 | Persistent State Machine | Replay tests, deadline cases and optional POSIX journal writer | Consumer deployment, authenticated events and host freshness |
-| Circuit Breaker | Replay policy and budgets | Host stops running work, preserves state |
+| Circuit Breaker | Replay policy, durable blocked outcome, two controlled local timeout checks | Integrate process-tree supervisor with trusted clock and journal |
 | Context Optimization | Compact core, selective references | Matched agent evals |
 | Comparative Agent Evals | Scenario plan | Actual clean sessions and independent scoring |
-| Controlled Release | Draft PR only | Final checks, independent reviews, pilot, owner approval |
+| Controlled Release | Draft PR, explicit promotion checklist below | Final checks, independent reviews, pilot, owner approval |
 
 ## Increment audit sequence
 
@@ -44,4 +44,15 @@ Self-audit: the prior data-only pilot did not exercise runtime controls. A fixed
 
 ## Journal storage increment
 
-Self-audit: replay did not durably store transitions or prevent stale concurrent writes. Added an optional local POSIX writer with lock, CAS, replay-before-write, file and directory fsync and atomic replacement. Explicitly preserve blocked outcomes; reconcile uncertain post-replace errors. Nine new tests authored, pending CI. This is not a distributed database, authenticated event source or host process supervisor.
+Self-audit: replay did not durably store transitions or prevent stale concurrent writes. Added an optional local POSIX writer with lock, CAS, replay-before-write, file and directory fsync and atomic replacement. Explicitly preserve blocked outcomes; reconcile uncertain post-replace errors. Nine new tests passed: revision 41ff134, job 148601114659, ran 102 tests in 0.976s, OK; all three workflows passed. This is not a distributed database, authenticated event source or host process supervisor.
+
+## Promotion checklist (current candidate)
+
+- [x] Re-audit all 17 components; implement bounded bootstrap, error memory, controlled runtime fixture and journal storage increments with actual evidence.
+- [x] Validate 102 fixture tests on implementation revision 41ff134435ba400bad7451a08ac5cb1cabace82d; all three workflows passed.
+- [x] Run two controlled local deadline/termination probes; record actual exit codes and limits in RUNTIME_PROBE.md.
+- [ ] Confirm CI on final documentation revision; no self-review or CI substitute for independent approval.
+- [ ] Obtain independent contract, artifact and technical/security reviews on the exact candidate and approved contract. No independent subagent capability was exposed to the maintainer host.
+- [ ] Independently deploy the trusted verifier/issuer and runtime supervisor with real process-tree limits, authenticated events, trusted policy and durable state; exercise denial and recovery paths in an authorized consumer pilot.
+- [ ] Run matched clean-host agent evaluations and measure actual false completion, bypass, regression and overhead, without fabricated metrics.
+- [ ] Resolve all critical/moderate findings, re-run affected gates, record residual risk and owner approval, reconcile development and release authorization. Do not promote until required gates are verified.

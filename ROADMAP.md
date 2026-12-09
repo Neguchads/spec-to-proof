@@ -62,4 +62,8 @@
 - [x] Verify published probe blob identity and CI on 07e396a.
 - [ ] Deploy and review real consumer runtime isolation and trusted issuer (not established by the fixture).
 - [x] Implement optional trusted POSIX journal storage with lock and CAS.
-- [ ] Verify journal fixtures; integrate with existing consumer store and authenticated host observations.
+- [x] Verify 102 tests on 41ff134, including nine journal fixtures; all three workflows passed.
+- [x] Exercise controlled local process timeout and forced termination; record exact observations.
+- [ ] Integrate with existing consumer store, trusted process-tree supervisor and authenticated host observations.
+
+See docs/COMPONENT_AUDIT.md for the complete component matrix and promotion checklist. The remaining gates require real independent host/reviewer evidence; keep PR #8 draft.
