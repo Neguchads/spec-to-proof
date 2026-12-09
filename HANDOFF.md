@@ -83,3 +83,7 @@ Tested implementation revision: `1f94308b841d5f73451c6f5651a4b86c3503f72f`. Job 
 - [Documentation integrity](https://github.com/Neguchads/spec-to-proof/actions/runs/48385009045): completed/success.
 
 Core SKILL.md was reduced from 90 to 51 lines and 12,164 to 6,108 characters (connector text measurement). This is a size measurement, not a token or behavioral improvement claim. Fixed limits are conservative candidate decisions. Trusted stable staging, authenticated externally pinned receipts, host process supervision, consumer integration and independent review remain unverified. No general runtime worker deployed. Confirm final documentation-only head CI separately. Next: independent trust-boundary review and a real isolated runtime pilot, then comparative fresh-host evals. No merge or release.
+
+## Harness-first integration — preflight
+
+Parent 5376fb2 passed all three CI workflows. The owner requested bootstrap-first engineering and per-component audits. New starter uses five planning tasks, concise AGENTS.md, empty confirmed error memory, progress handoff and a real CLI smoke oracle. Do not copy over existing projects or claim owner protection from the example. Blind critic and technical diff review remain separate; 30 seconds is an advisory smoke target; destructive reset is not authorized. No independent subagent tool is available in this host; concurrent tool calls are not independent reviewer approval. Test execution pending.

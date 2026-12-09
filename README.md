@@ -10,6 +10,10 @@ In Codex, invoke the skill by name:
 
 > $spec-to-proof Fix the crash when loading a save from the previous release. Use a representative save and verify that the loaded game can advance one turn.
 
+## Start a new project
+
+Use [harness-first bootstrap](references/bootstrap.md) to prepare the contract, protected smoke oracle, task plan and recovery policy before features. The [Python CLI starter](examples/greenfield/python-cli/) is a runnable minimal example, not a deployed trust boundary.
+
 ## Start with the decisions that matter
 
 For a broad request such as “build a game launcher,” the skill reviews the brief and asks targeted questions before implementing dependent work. For example:

@@ -16,3 +16,5 @@ Promote a lesson only when the root cause is confirmed, the lesson is reusable, 
 - Supersedes / superseded by:
 
 Prefer executable regression tests or policy checks over prose alone. If a durable rule changes architecture, permissions, or user scope, seek owner approval first. When writes are unavailable, report the proposed entry without claiming persistence.
+
+For a new project, keep the permanent-rules section of AGENTS.md as a pointer to the canonical error memory. Prefer new executable regression checks when feasible. Do not promote a rule from an unconfirmed diagnosis or a single transient tool failure. Preserve the evidence and review decision when superseding a lesson.

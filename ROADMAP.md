@@ -46,3 +46,10 @@
 
 - [x] Condense core instructions and preserve reference-based routing; compare behavior before promotion.
 - [x] Fix observed nested JSON parser failure with explicit depth bound and regression test.
+
+## Harness-first integration
+
+- [x] Document bootstrap, first smoke, separate reviewer inputs and non-destructive recovery.
+- [x] Add a runnable dependency-free CLI starter and planning-only task map.
+- [ ] Execute positive/negative starter fixtures and audit all 17 components at the candidate revision.
+- [ ] Deploy trusted runtime, state and reviewer boundaries in an approved pilot; execute comparative agent evals before release.

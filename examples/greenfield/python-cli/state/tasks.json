@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "kind": "planning-only",
+  "tasks": [
+    {
+      "id": "T01",
+      "depends_on": [],
+      "outcome": "CLI starts and prints the expected greeting",
+      "check": "python3 tests/acceptance/smoke.py"
+    },
+    {
+      "id": "T02",
+      "depends_on": [
+        "T01"
+      ],
+      "outcome": "Add an owner-approved user input flow",
+      "check": null
+    },
+    {
+      "id": "T03",
+      "depends_on": [
+        "T02"
+      ],
+      "outcome": "Handle invalid input without corrupting state",
+      "check": null
+    },
+    {
+      "id": "T04",
+      "depends_on": [
+        "T03"
+      ],
+      "outcome": "Exercise the complete user flow and regressions",
+      "check": null
+    },
+    {
+      "id": "T05",
+      "depends_on": [
+        "T04"
+      ],
+      "outcome": "Review evidence and prepare an authorized delivery",
+      "check": null
+    }
+  ]
+}

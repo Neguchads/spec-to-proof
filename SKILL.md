@@ -9,6 +9,8 @@ description: Clarify software requests, define acceptance criteria, and verify c
 
 Read applicable project instructions and locate the real entry point. Respect the user's authorization, project policies and read/write boundaries. For an audit use [quick audit](references/quick-audit.md); for planning or verification only, stop after the requested stage. Do not expand scope to adjacent findings without necessity or authorization.
 
+For a new project or subsystem, start with [harness-first bootstrap](references/bootstrap.md) before feature work. Reuse existing project infrastructure; do not overwrite it.
+
 Choose the lowest sufficient assurance level and record the reason ([engineering protocol](references/engineering-protocol.md)):
 
 - Lite: small reversible fix; concise acceptance and focused regression evidence.
