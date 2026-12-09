@@ -32,6 +32,8 @@ States: planned, implementing, verifying, reviewing, blocked, verified. A struct
 
 For high-risk work, use the [trusted verification boundary](trusted-verification.md) when supported and required by policy. The authorized owner freezes the contract and oracle scopes before implementation. Obtain independent execution receipts from a trusted issuer, validate the candidate and evidence, and do not accept builder-issued pins as trusted. Missing mandatory infrastructure remains unverified. A legitimate oracle change requires separate approval and reruns.
 
+For multi-session work, reuse the consumer state store or the optional [task replay adapter](task-state.md). Preserve task dependencies, candidate identity, attempts, elapsed budget and failure history. The trusted host owns receipt validation, process limits and durable journal updates; do not claim the replay CLI alone enforces host isolation.
+
 ## Completion
 
 All required criteria and reviews must pass on the same artifact identity. Open critical/moderate findings block completion; minor findings need a disposition. Explicitly disclose missing capabilities, substituted environments, residual risks and deviations. Preserve local evidence by default and follow project branch/PR/release policy.

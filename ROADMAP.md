@@ -28,5 +28,11 @@
 ## Reference runner increment
 
 - [x] Implement bounded, data-only Git oracle execution and receipt lifecycle (no candidate code execution).
-- [ ] Confirm fixture test results on the implementation revision.
+- [x] Confirm 45 tests (10 pilot + 35 earlier) at 511744b; all three CI workflows passed.
 - [ ] Deploy a separately controlled trusted verifier and issuer; general runtime sandbox and review authentication remain pending.
+
+## Task-state increment
+
+- [x] Implement bounded journal replay, dependency checks, stale candidate/contract checks and executable transition/retry policy.
+- [ ] Verify new state fixture suite in CI.
+- [ ] Integrate with a trusted durable store, external budget accounting and process supervision; validate consumer pilot.

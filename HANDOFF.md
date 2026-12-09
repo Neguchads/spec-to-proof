@@ -52,4 +52,12 @@ The evidence record commit changes only documentation; check its final CI separa
 
 ## Reference runner increment
 
-The previous head 10a53147 passed documentation, workflow security and advanced quality CI. Added a reference data-only runner, not a deployed independent service. It reads committed regular Git blobs, compares owner-pinned SHA-256 expectations, records actual observations and issues a completion marker only after integrity validation. It refuses Strict and required reviews. Ten new fixture tests are authored; CI results pending. General runtime isolation and external trust remain required. No consumer projects or permissions changed.
+The previous head 10a53147 passed documentation, workflow security and advanced quality CI. Added a reference data-only runner, not a deployed independent service. It reads committed regular Git blobs, compares owner-pinned SHA-256 expectations, records actual observations and issues a completion marker only after integrity validation. It refuses Strict and required reviews. Ten new fixture tests passed in CI at 511744b, together with the 35 earlier tests. General runtime isolation and external trust remain required. No consumer projects or permissions changed.
+
+### Pilot verification
+
+Implementation revision 511744b61f7976adfc3a41f2bf8504d240b4b6b8: [documentation CI](https://github.com/Neguchads/spec-to-proof/actions/runs/48379043152), job 148571669170, reported `Ran 45 tests in 1.411s`, `OK`, including all 10 data-pilot tests. [Workflow security](https://github.com/Neguchads/spec-to-proof/actions/runs/48379043193) and [advanced quality](https://github.com/Neguchads/spec-to-proof/actions/runs/48379044004) completed successfully. This proves fixture behavior only, not deployed isolation.
+
+### Task state increment
+
+Added dependency-aware, deterministic replay of a pinned policy and journal with terminal states, candidate/contract binding, elapsed counters and retry circuit breaker. The host must own the durable journal, enforce external budgets and authenticate receipt events. Seventeen state tests authored; execution pending. No runtime sandbox or process supervision deployed. Keep PR #8 draft.

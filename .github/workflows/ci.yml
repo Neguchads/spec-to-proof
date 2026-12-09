@@ -18,7 +18,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for f in README.md SKILL.md LICENSE references/quick-audit.md references/verification-records.md references/engineering-protocol.md references/error-memory.md references/independent-review.md references/quality-gates.md references/templates/specification.md HANDOFF.md ROADMAP.md scripts/validate_evidence.py tests/test_quality_gates.py scripts/validate_trusted.py tests/test_trusted_gate.py references/trusted-verification.md scripts/run_data_pilot.py tests/test_data_pilot.py references/data-pilot.md; do
+          for f in README.md SKILL.md LICENSE references/quick-audit.md references/verification-records.md references/engineering-protocol.md references/error-memory.md references/independent-review.md references/quality-gates.md references/templates/specification.md HANDOFF.md ROADMAP.md scripts/validate_evidence.py tests/test_quality_gates.py scripts/validate_trusted.py tests/test_trusted_gate.py references/trusted-verification.md scripts/run_data_pilot.py tests/test_data_pilot.py references/data-pilot.md scripts/validate_task_state.py tests/test_task_state.py references/task-state.md; do
             test -s "$f" || { echo "Missing or empty: $f" >&2; exit 1; }
           done
       - name: No unresolved merge markers
