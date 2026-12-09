@@ -35,6 +35,25 @@ The skill proceeds autonomously on reversible decisions. It asks when a material
 | Game optimization | Before-and-after frame times on the same route, settings, and hardware |
 | Interface change | A recorded interaction and captures at fixed states for visual review |
 
+## Engineering protocol (v2 candidate)
+
+Select Lite, Standard, or Strict assurance based on risk; existing project requirements cannot be weakened. Use a bounded specification contract, verified incremental slices, curated error memory, and independent review where required. Strict requires artifact and technical review; human approval follows project policy.
+
+- [Engineering protocol](references/engineering-protocol.md)
+- [Specification template](references/templates/specification.md)
+- [Error memory](references/error-memory.md)
+- [Independent review](references/independent-review.md)
+- [Quality gate record](references/quality-gates.md)
+
+The optional Python validator ships in the repository (not required for basic skill installation). From the repository root run:
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 scripts/validate_evidence.py path/to/evidence.json
+```
+
+A structural pass checks declarations only. Runtime evidence, authentic reviewer independence, and actual host behavior must be checked separately.
+
 ## Use with existing skills
 
 Use `spec` or `autoplan` for formal planning when requested, `investigate-first` for uncertain failures, and `lean-build` for a narrowly scoped implementation. Use `qa`, `benchmark`, `design-review`, or a domain-specific auditor for specialized evidence. Use `verify-and-stop` when the task is limited to checking an existing result. These integrations are optional.

@@ -13,6 +13,16 @@ description: Clarify software requests, define acceptance criteria, and verify c
 
 Apply the scope, evidence, and reporting rules to each workflow.
 
+## Select assurance level
+
+For software changes, select the lowest sufficient level before implementation and record the reason. See [engineering protocol](references/engineering-protocol.md).
+
+- **Lite:** reversible, low-risk change; concise acceptance contract and focused regression evidence.
+- **Standard:** default for features and cross-module changes; explicit contract, incremental task gates, and risk-based reviews.
+- **Strict:** releases, security/trust-boundary changes, persistent-data migrations, save compatibility, or other high-impact changes; explicit contract, independent artifact review and technical review required, plus any project-mandated human gate.
+
+Project policy and the user's authorization take precedence. Never downgrade a required gate because a tool, reviewer, or environment is unavailable. Quick audits and planning-only tasks retain their read/write boundaries.
+
 ## Clarify material decisions
 
 For a new product, broad feature, or underspecified request, first summarize the intended outcome and inspect relevant project context. Identify what is already decided, what can be inferred safely, and which unresolved choices could materially change the first release, user flow, compatibility, or acceptance checks.
@@ -27,6 +37,12 @@ Turn the answers into a short working brief with the first deliverable, constrai
 - Identify the observable outcome, hard constraints, and target environment. Rank preferences when they conflict. Distinguish targets from comparative measurements. If no threshold exists, report the baseline and the change without inventing a pass condition.
 - Map each material criterion to a repeatable scenario with an initial state, action, expected result, and evidence. Keep the detail proportional to the change. A small fix may need only one failing scenario and its focused regression check. Expand coverage when the change crosses boundaries, affects existing users, or depends on a particular environment.
 
+## Contract and incremental execution
+
+Use [the contract template](references/templates/specification.md) for substantial changes; a brief inline equivalent suffices for Lite. Assign stable criterion IDs, explicit required/optional status, target environment, expected evidence, ordered priorities, out-of-scope work, review obligations and retry limits before coding. Establish a baseline when feasible. Record approved scope or acceptance changes rather than silently weakening a failed criterion.
+
+Read the applicable project error memory before acting. Use [error memory](references/error-memory.md) to record confirmed, reusable prevention lessons; preserve transient failures in the existing task log. Implement one bounded, complete slice at a time, verify the affected criteria and regressions, and stop promotion if a prerequisite gate fails or is unverified. Independent read-only investigation may continue if it cannot bypass the failed gate.
+
 ## Deliver and verify
 
 - Implement the smallest complete path through the normal entry point. For a regression, reproduce the original symptom when feasible and reuse that scenario after the fix. Automate criteria that a command can decide, reusing existing checks that exercise the changed behavior. Add focused coverage for material regressions the suite would miss. Reserve qualitative review for judgments that require it.
@@ -34,6 +50,12 @@ Turn the answers into a short working brief with the first deliverable, constrai
 - For performance, hold the workload and configuration constant. Compare before and after when possible and report the metric, unit, environment, and limitations. Use fixed inputs, a scripted interaction, or a repeatable route as appropriate.
 - For visual or interaction quality, capture fixed states and record time-dependent behavior when needed. If independent artifact review is available and authorized, give the reviewer the criteria and the artifact. Use the findings to fix concrete defects and rerun affected checks. Follow project requirements for code review and keep any required but unavailable review pending.
 - If the same criterion fails again after a fix or two successive attempts leave it unimproved, preserve the last useful state. Record the failure and discarded hypotheses, reassess the approach, and use the smallest complete scenario that can distinguish the remaining explanations.
+
+## Review and completion gates
+
+Use [independent review](references/independent-review.md) to distinguish blind behavioral critique from technical code review and human approval. Give a blind reviewer only the acceptance criteria and sanitized runtime evidence, not the builder's implementation rationale or source. Do not claim isolation when the host cannot provide it. Required review unavailable = unverified; never simulate a separate approval. Resolve critical and moderate findings and rerun affected checks; record minor findings and their disposition. Invalidate approvals when the tested artifact changes.
+
+The optional [machine-readable gate record](references/quality-gates.md) and repository validator can detect contradictory or incomplete declarations. They do not execute product tests, authenticate reviewer independence, or prove the truth of evidence. A passing structural gate is never a substitute for actual runtime verification, required reviews or project policy.
 
 ## Protect scope and evidence
 
@@ -58,7 +80,7 @@ Write the canonical record in English even when the conversation uses another la
 
 ## Close with evidence
 
-Link the verification record if one was saved. Summarize the outcome and any open criteria. An unavailable environment leaves the criterion unverified. Declare a software change complete only when all required criteria pass. For an audit, report findings and coverage even when checks fail.
+Link the verification record if one was saved. Summarize the outcome and any open criteria. An unavailable environment leaves the criterion unverified. Declare a software change complete only when all required criteria and reviews pass for the same tested artifact, no unresolved critical or moderate defects remain, and any project-required human approval exists. Preserve the last verified state and report blockers if the gate cannot pass. For an audit, report findings and coverage even when checks fail.
 
 ## Compose with other skills
 
