@@ -67,3 +67,10 @@
 - [ ] Integrate with existing consumer store, trusted process-tree supervisor and authenticated host observations.
 
 See docs/COMPONENT_AUDIT.md for the complete component matrix and promotion checklist. The remaining gates require real independent host/reviewer evidence; keep PR #8 draft.
+
+## Integrated reference pilot
+
+- [x] Confirm all three workflows on c722b35.
+- [x] Integrate pinned receipt verification with atomic journal promotion and deadline accounting.
+- [ ] Run integration fixtures; record actual CI evidence.
+- [ ] Authenticate and deploy the issuer/supervisor in a separate trusted host before consumer or Strict promotion.

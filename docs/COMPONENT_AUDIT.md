@@ -56,3 +56,7 @@ Self-audit: replay did not durably store transitions or prevent stale concurrent
 - [ ] Independently deploy the trusted verifier/issuer and runtime supervisor with real process-tree limits, authenticated events, trusted policy and durable state; exercise denial and recovery paths in an authorized consumer pilot.
 - [ ] Run matched clean-host agent evaluations and measure actual false completion, bypass, regression and overhead, without fabricated metrics.
 - [ ] Resolve all critical/moderate findings, re-run affected gates, record residual risk and owner approval, reconcile development and release authorization. Do not promote until required gates are verified.
+
+## Receipt promotion integration
+
+Self-audit: the low-level journal writer accepts trusted declarations but did not itself bind a verified event to actual receipt validation. Added an optional bridge which gets candidate and contract identity from pinned state, checks evidence, and uses CAS before promotion; it includes bridge elapsed accounting. This reduces accidental bypass, not an authentication boundary. Seven real disposable Git fixture tests authored; CI pending. Final parent c722b35 passed all three workflows.
