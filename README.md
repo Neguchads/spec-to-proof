@@ -44,6 +44,7 @@ Select Lite, Standard, or Strict assurance based on risk; existing project requi
 - [Error memory](references/error-memory.md)
 - [Independent review](references/independent-review.md)
 - [Quality gate record](references/quality-gates.md)
+- [Trusted verification boundary and hardened CLI](references/trusted-verification.md)
 - [Fresh-host behavioral evaluation plan](docs/BEHAVIORAL_EVALUATION.md)
 
 The optional Python validator ships in the repository (not required for basic skill installation). From the repository root run:
@@ -52,6 +53,8 @@ The optional Python validator ships in the repository (not required for basic sk
 python3 -m unittest discover -s tests -v
 python3 scripts/validate_evidence.py path/to/evidence.json
 ```
+
+The optional hardened CLI also compares a separately pinned contract and receipt, protected Git oracle trees, and actual evidence-file hashes. See the trust model above; this is not an independent runner or signature service.
 
 A structural pass checks declarations only. Runtime evidence, authentic reviewer independence, and actual host behavior must be checked separately.
 

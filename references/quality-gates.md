@@ -25,3 +25,7 @@ Review entries: kind (artifact, technical, human), artifact_id, status (approved
 Finding entries: id, severity (critical, moderate, minor, informational), status (open, fixed, deferred), evidence (list), disposition (nonempty text for fixed or deferred). Fixed findings require a matching artifact_id and rerun_evidence list. All findings require a final disposition; minor and informational findings may be deferred with rationale. Critical/moderate findings must be fixed, never deferred. Minor and informational findings must have a recorded disposition; minor findings can be deferred with rationale.
 
 The tool exits 0 for structural pass, 1 for blocked/inconsistent records, and 2 for unreadable or invalid JSON. It cannot know whether required criteria or project policies were omitted; review contract coverage independently. Retest after artifact changes; do not reuse stale evidence. Never include private data in records intended for publication.
+
+## Optional hardened checks
+
+Use [trusted verification](trusted-verification.md) to compare against an externally pinned contract and receipt and verify protected Git oracle trees and evidence bytes. The structural CLI remains backward-compatible. Neither CLI authenticates a self-issued receipt or proves runtime behavior.

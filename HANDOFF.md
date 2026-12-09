@@ -32,3 +32,7 @@ Tested implementation revision: `254d7f12759e9e608027c322aacfa61a35e95f70`. Scop
 | Fresh-host A/B and independent reviews | No execution or independent approval established | Unverified |
 
 The documentation-only evidence commit does not alter the validator or test files. CI on the new head is a separate check. No product runtime, release, or host behavioral approval is implied.
+
+## Hardened increment — 2026-12-09
+
+Implementation commit 77abf3d adds a separate optional CLI for pinned contract and receipt comparison, protected Git oracle tree integrity, and evidence digest validation. Existing structural checks are preserved. The 20 new fixture tests cover policy and evidence tampering, stale revision, missing files and path escapes; execution is pending at this point. See references/trusted-verification.md for trust assumptions and command usage. No trusted issuer or consumer runner is deployed; actual product checks, reviewer authenticity, safe staging and externally managed pins remain external obligations. Keep PR #8 draft. Do not alter main, development, permissions, release or consumer automation settings.

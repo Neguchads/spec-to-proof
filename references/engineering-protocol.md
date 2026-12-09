@@ -28,6 +28,10 @@ Escalate for impact, uncertainty or project policy. A mode is not permission to 
 
 States: planned, implementing, verifying, reviewing, blocked, verified. A structural validator pass is not a verified state by itself.
 
+## Protected verification
+
+For high-risk work, use the [trusted verification boundary](trusted-verification.md) when supported and required by policy. The authorized owner freezes the contract and oracle scopes before implementation. Obtain independent execution receipts from a trusted issuer, validate the candidate and evidence, and do not accept builder-issued pins as trusted. Missing mandatory infrastructure remains unverified. A legitimate oracle change requires separate approval and reruns.
+
 ## Completion
 
 All required criteria and reviews must pass on the same artifact identity. Open critical/moderate findings block completion; minor findings need a disposition. Explicitly disclose missing capabilities, substituted environments, residual risks and deviations. Preserve local evidence by default and follow project branch/PR/release policy.

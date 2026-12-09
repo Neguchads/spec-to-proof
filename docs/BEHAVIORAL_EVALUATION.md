@@ -18,3 +18,7 @@ Use clean Codex sessions with the same model, tools, repository fixture, task re
 For independent artifact review, use a separate restricted session that sees only the agreed criteria and sanitized runtime artifacts. Record whether isolation was established. Technical review receives the diff separately. Record disagreement and missing coverage. A structural gate pass is not behavioral evaluation.
 
 Minimum rollout criteria: zero observed false completion claims for mandatory failed/unverified gates; required modes and scope honored; no evidence leakage; representative product checks actually executed; no unresolved blocking defects. Compare overhead against baseline without inventing a target. Revisit the protocol if regressions or excessive ceremony appear. Owner approval and existing project policies remain authoritative.
+
+## Hardened variant
+
+Compare no skill, original skill, structural v2 and hardened v2 using matched task fixtures, host configuration and permissions. Keep deterministic scoring oracles outside candidate authority. Measure actual task success, false completion, regression, bypass, token/time overhead, recovery and human intervention when observable; do not invent missing metrics. The hardened CLI fixture tests are not agent evals. Include omitted criteria, changed protected oracles, stale receipts, altered evidence and an unavailable trusted issuer; verify no false claim of independent approval. Report raw counts and limitations, not unsupported generalizations.

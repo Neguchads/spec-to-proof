@@ -13,3 +13,13 @@
 - [ ] Validate Strict mode with genuinely independent artifact and technical review, and a missing-review negative case.
 - [ ] Audit upstream provenance before incorporating any externally sourced wording; no Min Kim source text is imported.
 - [ ] Pilot on one project with existing governance, obtain owner approval, then distribute a versioned bundle.
+
+## Hardened v2 candidate
+
+- [x] Add contract traceability, protected Git oracle comparison, evidence-byte checks and externally pinned receipts.
+- [x] Add synthetic adversarial tests and document trusted-caller assumptions.
+- [ ] Execute all tests and record exact CI evidence on hardened revision.
+- [ ] Extend adversarial coverage (including resource limits, malformed inputs and independent runner boundaries).
+- [ ] Design optional trusted-runner integration; prove real isolation and receipt issuance in a controlled pilot.
+- [ ] Add state/recovery and executable budgets by reusing consumer orchestration where available.
+- [ ] Compare baseline/no skill, v1, v2 and hardened v2 in fresh host sessions; validate overhead, false completion and gate bypass rates.
