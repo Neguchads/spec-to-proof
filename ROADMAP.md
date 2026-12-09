@@ -100,5 +100,6 @@ Implementation and controlled fixture validation complete for this bounded incre
 
 - [x] Reconcile prior 58ed8c3 CI (119 tests, three workflows, 19 assets and controlled container fixture passed).
 - [x] Correct final maintainer-review findings and add installation and dashboard regression tests.
-- [ ] Verify new exact-head CI and integrate the experimental candidate into development if repository checks permit.
+- [x] Verify reviewed implementation b6dd144: 127 tests, container probe, 19 assets and three workflows passed.
+- [ ] Confirm final snapshot commit CI and integrate the experimental candidate into development if repository checks permit.
 - [ ] Keep independent qualification, consumer deployment, actual Codex evals and stable release blocked until real evidence is available.

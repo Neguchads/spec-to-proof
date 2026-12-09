@@ -1,26 +1,26 @@
 {
   "version": 1,
   "observed_on": "2026-12-09",
-  "tested_revision": "f701c78ce059c9e82950f895d4c0fc627ac34cd8",
+  "tested_revision": "b6dd1444edb154e176a2dc9ca1cae58876c3564b",
   "tests": {
-    "passed": 119,
+    "passed": 127,
     "failed": 0,
     "skipped": 0,
-    "seconds": "1.841",
-    "run": 48390391209
+    "seconds": "1.298",
+    "run": 48396369611
   },
   "workflows": [
     {
       "name": "Documentation integrity",
-      "run": 48390391209
+      "run": 48396369611
     },
     {
       "name": "Workflow security",
-      "run": 48390390336
+      "run": 48396369765
     },
     {
       "name": "Advanced quality",
-      "run": 48390390713
+      "run": 48396370423
     }
   ],
   "history": [
@@ -73,6 +73,11 @@
       "label": "Final",
       "passed": 119,
       "run": 48390391209
+    },
+    {
+      "label": "Review",
+      "passed": 127,
+      "run": 48396369611
     }
   ],
   "components": [

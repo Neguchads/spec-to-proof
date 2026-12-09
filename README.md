@@ -4,11 +4,11 @@ A Codex skill for turning software requirements into explicit acceptance criteri
 
 ## Development dashboard
 
-[![Candidate status: 16 of 17 reference components, 119 tests passed, release blocked](docs/dashboard/overview.svg)](docs/COMPONENT_AUDIT.md)
+[![Candidate status: 16 of 17 reference components, 127 tests passed, release blocked](docs/dashboard/overview.svg)](docs/COMPONENT_AUDIT.md)
 
-**Evidence snapshot:** 2026-12-09 · [tested revision `f701c78`](https://github.com/Neguchads/spec-to-proof/commit/f701c78ce059c9e82950f895d4c0fc627ac34cd8) · [PR #8](https://github.com/Neguchads/spec-to-proof/pull/8).
+**Evidence snapshot:** 2026-12-09 · [tested revision `b6dd144`](https://github.com/Neguchads/spec-to-proof/commit/b6dd1444edb154e176a2dc9ca1cae58876c3564b) · [PR #8](https://github.com/Neguchads/spec-to-proof/pull/8).
 
-16/17 reference components are implemented or documented as protocols (94.1% of this explicit reference checklist, not production readiness). All five external qualification gates remain open. The 119/119 observed test result is a pinned historical snapshot, not live telemetry or code coverage.
+16/17 reference components are implemented or documented as protocols (94.1% of this explicit reference checklist, not production readiness). All five external qualification gates remain open. The 127/127 observed test result is a pinned historical snapshot, not live telemetry or code coverage.
 
 [Install & invoke](#install-and-invoke) · [System cards](#system-completion) · [Test history](#test-evidence) · [Release gates](#release-qualification) · [Roadmap](ROADMAP.md) · [Handoff](HANDOFF.md)
 
@@ -30,19 +30,19 @@ Each card links to its technical reference. Green means the reference is impleme
 
 ### Test evidence
 
-[![Regression suite growth, 15 to 119 passing tests](docs/dashboard/test-growth.svg)](docs/DASHBOARD.md)
+[![Regression suite growth, latest ten milestones](docs/dashboard/test-growth.svg)](docs/DASHBOARD.md)
 
 | Exact snapshot check | Observed result |
 | --- | --- |
-| [Documentation and tests](https://github.com/Neguchads/spec-to-proof/actions/runs/48390391209) | 119 passed, 0 failed, 0 skipped; 1.841 s |
-| [Workflow security](https://github.com/Neguchads/spec-to-proof/actions/runs/48390390336) | Success |
-| [Advanced quality](https://github.com/Neguchads/spec-to-proof/actions/runs/48390390713) | Success |
+| [Documentation and tests](https://github.com/Neguchads/spec-to-proof/actions/runs/48396369611) | 127 passed, 0 failed, 0 skipped; 1.298 s |
+| [Workflow security](https://github.com/Neguchads/spec-to-proof/actions/runs/48396369765) | Success |
+| [Advanced quality](https://github.com/Neguchads/spec-to-proof/actions/runs/48396370423) | Success |
 | Controlled Docker probe | Passed; fixed fixture only |
 | [CDOS consumer audit](docs/CDOS_PILOT.md) | Five existing save tests passed on each OS; gameplay unverified |
 
 ### Release qualification
 
-**Stable release remains blocked.** No independent sessions or real consumer runtime have been certified.
+**Development integration only; stable release remains blocked.** No independent sessions or real consumer runtime have been certified.
 
 | Required external gate | Status |
 | --- | --- |

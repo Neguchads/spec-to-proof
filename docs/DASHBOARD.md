@@ -16,8 +16,9 @@ The root README is the dashboard entry point. Its SVG cards and graph are local,
 | Journal | 102 | [Run 48387288799](https://github.com/Neguchads/spec-to-proof/actions/runs/48387288799) |
 | Integration | 109 | [Run 48389195727](https://github.com/Neguchads/spec-to-proof/actions/runs/48389195727) |
 | Final | 119 | [Run 48390391209](https://github.com/Neguchads/spec-to-proof/actions/runs/48390391209) |
+| Review | 127 | [Run 48396369611](https://github.com/Neguchads/spec-to-proof/actions/runs/48396369611) |
 
-Latest snapshot: `f701c78ce059c9e82950f895d4c0fc627ac34cd8`, job 148612308060, 119 tests in 1.841s, OK. Container/deadline fixture passed separately. Earlier historical failure/recovery is preserved in HANDOFF.md; this graph shows successful milestone snapshots only.
+Latest snapshot: `b6dd1444edb154e176a2dc9ca1cae58876c3564b`, job 148633754802, 127 tests in 1.298s, OK. Container/deadline fixture passed separately. Earlier historical failure/recovery is preserved in HANDOFF.md; this graph shows successful milestone snapshots only.
 
 ## Meaning of completion
 
@@ -34,4 +35,4 @@ SVG cards use accessible titles and Markdown alt text; links point to local refe
 
 ## Renderer verification
 
-Dashboard implementation `0115225440ca3eda90ebf6d8f674a666076e5fdb`: [CI](https://github.com/Neguchads/spec-to-proof/actions/runs/48391994777), job 148618084051, reported 119 tests in 1.761s, OK, successful controlled container fixture and `Dashboard: 19 deterministic assets; snapshot is not release approval.` Security and advanced-quality workflows also passed. The dashboard deliberately retains its original f701c78 evidence snapshot; this separate renderer check does not silently change historical data. Actual GitHub UI rendering and independent review remain unverified.
+Dashboard implementation `0115225440ca3eda90ebf6d8f674a666076e5fdb`: [CI](https://github.com/Neguchads/spec-to-proof/actions/runs/48391994777), job 148618084051, reported 119 tests in 1.761s, OK, successful controlled container fixture and `Dashboard: 19 deterministic assets; snapshot is not release approval.` Security and advanced-quality workflows also passed. At that time the dashboard retained its original f701c78 evidence snapshot. The later review increment updates it using observed logs. Actual GitHub UI rendering and independent review remain unverified.
