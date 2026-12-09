@@ -34,5 +34,5 @@
 ## Task-state increment
 
 - [x] Implement bounded journal replay, dependency checks, stale candidate/contract checks and executable transition/retry policy.
-- [ ] Verify new state fixture suite in CI.
+- [x] Verify 62 tests (17 new state tests) on implementation revision 87ae9a2; record exact CI links in HANDOFF.md.
 - [ ] Integrate with a trusted durable store, external budget accounting and process supervision; validate consumer pilot.

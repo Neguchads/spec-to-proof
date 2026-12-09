@@ -60,4 +60,8 @@ Implementation revision 511744b61f7976adfc3a41f2bf8504d240b4b6b8: [documentation
 
 ### Task state increment
 
-Added dependency-aware, deterministic replay of a pinned policy and journal with terminal states, candidate/contract binding, elapsed counters and retry circuit breaker. The host must own the durable journal, enforce external budgets and authenticate receipt events. Seventeen state tests authored; execution pending. No runtime sandbox or process supervision deployed. Keep PR #8 draft.
+Added dependency-aware, deterministic replay of a pinned policy and journal with terminal states, candidate/contract binding, elapsed counters and retry circuit breaker. The host must own the durable journal, enforce external budgets and authenticate receipt events. Seventeen state tests passed in CI. No runtime sandbox or process supervision deployed. Keep PR #8 draft.
+
+### State verification
+
+Implementation revision 87ae9a2757de35e0acba50d62415fb2b8f956c7b: [documentation CI](https://github.com/Neguchads/spec-to-proof/actions/runs/48379433156), job 148573062718, ran 62 tests in 1.613s, OK (17 new state tests, 10 pilot tests, 35 earlier tests). [Advanced quality](https://github.com/Neguchads/spec-to-proof/actions/runs/48379433723) passed. [Workflow security](https://github.com/Neguchads/spec-to-proof/actions/runs/48379433109) was still running at the evidence snapshot. No local execution is claimed. The fixtures exercise policy replay, not an actually deployed persistent store, trusted issuer, or running-process circuit breaker. Verify final head CI separately. Next: independent review of trust boundaries, bounded input/resource handling and actual runtime worker pilot; then fresh-host agent evaluation. Rollback: revert these increment commits; no state migration.
