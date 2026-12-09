@@ -87,3 +87,10 @@ See docs/COMPONENT_AUDIT.md for the complete component matrix and promotion chec
 ## Final candidate decision
 
 Implementation and controlled fixture validation complete for this bounded increment. Release remains blocked by external gates in COMPONENT_AUDIT.md. No additional speculative features are required before the independent review/evaluation/consumer phase. Preserve the draft, use the runbooks, and only promote on real evidence and owner authorization. Final documentation-only CI must be checked separately.
+
+## Evidence dashboard
+
+- [x] Confirm prior final audit revision f701c78 (119 tests, all three workflows and controlled container fixture passed).
+- [x] Add 17 linked system cards, observed test history, explicit external gates and reproducible local SVG rendering.
+- [ ] Confirm dashboard candidate CI and inspect visual rendering in GitHub.
+- [ ] Complete external qualification gates in COMPONENT_AUDIT.md before stable release.

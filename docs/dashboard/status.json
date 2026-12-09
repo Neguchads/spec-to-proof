@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "observed_on": "2026-12-09",
+  "tested_revision": "f701c78ce059c9e82950f895d4c0fc627ac34cd8",
+  "tests": {
+    "passed": 119,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": "1.841",
+    "run": 48390391209
+  },
+  "workflows": [
+    {
+      "name": "Documentation integrity",
+      "run": 48390391209
+    },
+    {
+      "name": "Workflow security",
+      "run": 48390390336
+    },
+    {
+      "name": "Advanced quality",
+      "run": 48390390713
+    }
+  ],
+  "history": [
+    {
+      "label": "Structural",
+      "passed": 15,
+      "run": 48374289499
+    },
+    {
+      "label": "Hardened",
+      "passed": 35,
+      "run": 48377591578
+    },
+    {
+      "label": "Data pilot",
+      "passed": 45,
+      "run": 48379043152
+    },
+    {
+      "label": "State",
+      "passed": 62,
+      "run": 48379433156
+    },
+    {
+      "label": "Input bounds",
+      "passed": 76,
+      "run": 48385009045
+    },
+    {
+      "label": "Bootstrap",
+      "passed": 82,
+      "run": 48385930411
+    },
+    {
+      "label": "Memory",
+      "passed": 93,
+      "run": 48386332979
+    },
+    {
+      "label": "Journal",
+      "passed": 102,
+      "run": 48387288799
+    },
+    {
+      "label": "Integration",
+      "passed": 109,
+      "run": 48389195727
+    },
+    {
+      "label": "Final",
+      "passed": 119,
+      "run": 48390391209
+    }
+  ],
+  "components": [
+    {
+      "id": 1,
+      "name": "Specification Contract",
+      "reference": "implemented",
+      "evidence": "fixture checks",
+      "remaining": "Owner-approved consumer contract",
+      "qualification": "open",
+      "document": "references/templates/specification.md"
+    },
+    {
+      "id": 2,
+      "name": "Incremental Execution",
+      "reference": "implemented",
+      "evidence": "fixture checks",
+      "remaining": "Consumer host execution",
+      "qualification": "open",
+      "document": "references/engineering-protocol.md"
+    },
+    {
+      "id": 3,
+      "name": "Persistent Error Memory",
+      "reference": "implemented",
+      "evidence": "fixture checks",
+      "remaining": "Owner review of permanent lessons",
+      "qualification": "open",
+      "document": "references/error-memory.md"
+    },
+    {
+      "id": 4,
+      "name": "Independent Review Protocol",
+      "reference": "implemented",
+      "evidence": "protocol only",
+      "remaining": "Independent reviewer authentication",
+      "qualification": "open",
+      "document": "references/independent-review.md"
+    },
+    {
+      "id": 5,
+      "name": "Structural Quality Gates",
+      "reference": "implemented",
+      "evidence": "fixture checks",
+      "remaining": "Independent contract coverage",
+      "qualification": "open",
+      "document": "references/quality-gates.md"
+    },
+    {
+      "id": 6,
+      "name": "Contract Traceability",
+      "reference": "implemented",
+      "evidence": "fixture checks",
+      "remaining": "Owner-controlled contract pins",
+      "qualification": "open",
+      "document": "references/trusted-verification.md"
+    },
+    {
+      "id": 7,
+      "name": "Oracle Integrity",
+      "reference": "implemented",
+      "evidence": "fixture checks",
+      "remaining": "External oracle protection",
+      "qualification": "open",
+      "document": "references/trusted-verification.md"
+    },
+    {
+      "id": 8,
+      "name": "Evidence Integrity",
+      "reference": "implemented",
+      "evidence": "fixture checks",
+      "remaining": "Authenticated receipt issuer",
+      "qualification": "open",
+      "document": "references/trusted-verification.md"
+    },
+    {
+      "id": 9,
+      "name": "Resource Protection",
+      "reference": "implemented",
+      "evidence": "fixture checks",
+      "remaining": "Host-wide resource limits",
+      "qualification": "open",
+      "document": "references/trusted-verification.md"
+    },
+    {
+      "id": 10,
+      "name": "Adversarial Testing",
+      "reference": "implemented",
+      "evidence": "fixture checks",
+      "remaining": "Independent runtime escape testing",
+      "qualification": "open",
+      "document": "docs/COMPONENT_AUDIT.md"
+    },
+    {
+      "id": 11,
+      "name": "Data-only Verification Runner",
+      "reference": "implemented",
+      "evidence": "fixture checks",
+      "remaining": "Trusted deployment",
+      "qualification": "open",
+      "document": "references/data-pilot.md"
+    },
+    {
+      "id": 12,
+      "name": "Runtime Isolation",
+      "reference": "implemented",
+      "evidence": "controlled probe",
+      "remaining": "Separate runtime and issuer",
+      "qualification": "open",
+      "document": "docs/RUNTIME_PROBE.md"
+    },
+    {
+      "id": 13,
+      "name": "Persistent State Machine",
+      "reference": "implemented",
+      "evidence": "fixture checks",
+      "remaining": "Consumer state and authenticated events",
+      "qualification": "open",
+      "document": "references/task-state.md"
+    },
+    {
+      "id": 14,
+      "name": "Circuit Breaker",
+      "reference": "implemented",
+      "evidence": "controlled probe",
+      "remaining": "Consumer supervisor integration",
+      "qualification": "open",
+      "document": "references/task-state.md"
+    },
+    {
+      "id": 15,
+      "name": "Context Optimization",
+      "reference": "implemented",
+      "evidence": "size measured",
+      "remaining": "Matched agent effectiveness",
+      "qualification": "open",
+      "document": "docs/BEHAVIORAL_EVALUATION.md"
+    },
+    {
+      "id": 16,
+      "name": "Comparative Agent Evals",
+      "reference": "implemented",
+      "evidence": "scorer fixtures",
+      "remaining": "Real clean-session measurements",
+      "qualification": "open",
+      "document": "docs/EVAL_RUNBOOK.md"
+    },
+    {
+      "id": 17,
+      "name": "Controlled Release",
+      "reference": "blocked",
+      "evidence": "checklist only",
+      "remaining": "All release gates and owner approval",
+      "qualification": "open",
+      "document": "docs/COMPONENT_AUDIT.md"
+    }
+  ],
+  "release_gates": [
+    {
+      "name": "Independent contract, artifact and technical reviews",
+      "status": "unverified"
+    },
+    {
+      "name": "Trusted runtime, issuer and consumer state supervision",
+      "status": "unverified"
+    },
+    {
+      "name": "Matched clean-session agent evaluations",
+      "status": "unverified"
+    },
+    {
+      "name": "Consumer runtime / required human QA",
+      "status": "unverified"
+    },
+    {
+      "name": "Owner release authorization",
+      "status": "unverified"
+    }
+  ]
+}

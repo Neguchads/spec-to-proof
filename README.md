@@ -2,6 +2,58 @@
 
 A Codex skill for turning software requirements into explicit acceptance criteria and verifying them against the running system. It scales from a single regression check to a controlled benchmark or an artifact review.
 
+## Development dashboard
+
+[![Candidate status: 16 of 17 reference components, 119 tests passed, release blocked](docs/dashboard/overview.svg)](docs/COMPONENT_AUDIT.md)
+
+**Evidence snapshot:** 2026-12-09 · [tested revision `f701c78`](https://github.com/Neguchads/spec-to-proof/commit/f701c78ce059c9e82950f895d4c0fc627ac34cd8) · [PR #8](https://github.com/Neguchads/spec-to-proof/pull/8).
+
+16/17 reference components are implemented or documented as protocols (94.1% of this explicit reference checklist, not production readiness). All five external qualification gates remain open. The 119/119 observed test result is a pinned historical snapshot, not live telemetry or code coverage.
+
+[Install & invoke](#install-and-invoke) · [System cards](#system-completion) · [Test history](#test-evidence) · [Release gates](#release-qualification) · [Roadmap](ROADMAP.md) · [Handoff](HANDOFF.md)
+
+### System completion
+
+Each card links to its technical reference. Green means the reference is implemented; amber identifies remaining qualification. A documented protocol does not establish independent execution.
+
+| System | System |
+| --- | --- |
+| [![Specification Contract](docs/dashboard/system-01.svg)](references/templates/specification.md) | [![Incremental Execution](docs/dashboard/system-02.svg)](references/engineering-protocol.md) |
+| [![Persistent Error Memory](docs/dashboard/system-03.svg)](references/error-memory.md) | [![Independent Review Protocol](docs/dashboard/system-04.svg)](references/independent-review.md) |
+| [![Structural Quality Gates](docs/dashboard/system-05.svg)](references/quality-gates.md) | [![Contract Traceability](docs/dashboard/system-06.svg)](references/trusted-verification.md) |
+| [![Oracle Integrity](docs/dashboard/system-07.svg)](references/trusted-verification.md) | [![Evidence Integrity](docs/dashboard/system-08.svg)](references/trusted-verification.md) |
+| [![Resource Protection](docs/dashboard/system-09.svg)](references/trusted-verification.md) | [![Adversarial Testing](docs/dashboard/system-10.svg)](docs/COMPONENT_AUDIT.md) |
+| [![Data-only Verification Runner](docs/dashboard/system-11.svg)](references/data-pilot.md) | [![Runtime Isolation](docs/dashboard/system-12.svg)](docs/RUNTIME_PROBE.md) |
+| [![Persistent State Machine](docs/dashboard/system-13.svg)](references/task-state.md) | [![Circuit Breaker](docs/dashboard/system-14.svg)](references/task-state.md) |
+| [![Context Optimization](docs/dashboard/system-15.svg)](docs/BEHAVIORAL_EVALUATION.md) | [![Comparative Agent Evals](docs/dashboard/system-16.svg)](docs/EVAL_RUNBOOK.md) |
+| [![Controlled Release](docs/dashboard/system-17.svg)](docs/COMPONENT_AUDIT.md) | — |
+
+### Test evidence
+
+[![Regression suite growth, 15 to 119 passing tests](docs/dashboard/test-growth.svg)](docs/DASHBOARD.md)
+
+| Exact snapshot check | Observed result |
+| --- | --- |
+| [Documentation and tests](https://github.com/Neguchads/spec-to-proof/actions/runs/48390391209) | 119 passed, 0 failed, 0 skipped; 1.841 s |
+| [Workflow security](https://github.com/Neguchads/spec-to-proof/actions/runs/48390390336) | Success |
+| [Advanced quality](https://github.com/Neguchads/spec-to-proof/actions/runs/48390390713) | Success |
+| Controlled Docker probe | Passed; fixed fixture only |
+| [CDOS consumer audit](docs/CDOS_PILOT.md) | Five existing save tests passed on each OS; gameplay unverified |
+
+### Release qualification
+
+**Stable release remains blocked.** No independent sessions or real consumer runtime have been certified.
+
+| Required external gate | Status |
+| --- | --- |
+| Independent contract, artifact and technical reviews | Unverified |
+| Trusted runtime, issuer and consumer state supervision | Unverified |
+| Matched clean-session agent evaluations | Unverified |
+| Consumer runtime / required human QA | Unverified |
+| Owner release authorization | Unverified |
+
+[Full component audit](docs/COMPONENT_AUDIT.md) · [Review dispatch](docs/REVIEW_HANDOFF.md) · [Evaluation runbook](docs/EVAL_RUNBOOK.md) · [Dashboard data and maintenance](docs/DASHBOARD.md).
+
 ## Install and invoke
 
 Copy [`SKILL.md`](SKILL.md) and the [`references/`](references/) directory into `$CODEX_HOME/skills/spec-to-proof/`. If `CODEX_HOME` is unset, use `~/.codex` as the base directory.
@@ -9,10 +61,6 @@ Copy [`SKILL.md`](SKILL.md) and the [`references/`](references/) directory into 
 In Codex, invoke the skill by name:
 
 > $spec-to-proof Fix the crash when loading a save from the previous release. Use a representative save and verify that the loaded game can advance one turn.
-
-## Candidate validation status
-
-See [component audit and promotion checklist](docs/COMPONENT_AUDIT.md), [controlled runtime probe](docs/RUNTIME_PROBE.md) and [independent review/eval handoff](docs/REVIEW_HANDOFF.md), [evaluation runbook](docs/EVAL_RUNBOOK.md) and [CDOS read-only pilot](docs/CDOS_PILOT.md). The v2 candidate passed 119 automated fixture tests and a controlled container probe at the implementation revision recorded in the audit. It is not a certified sandbox or a stable release; independent qualification and real agent evaluation remain required.
 
 ## Start a new project
 

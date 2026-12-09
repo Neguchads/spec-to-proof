@@ -52,7 +52,8 @@ Self-audit: replay did not durably store transitions or prevent stale concurrent
 - [x] Validate 102 fixture tests on implementation revision 41ff134435ba400bad7451a08ac5cb1cabace82d; all three workflows passed.
 - [x] Run two controlled local deadline/termination probes; record actual exit codes and limits in RUNTIME_PROBE.md.
 - [x] Confirm CI on prior documentation revision c722b35; no self-review or CI substitute for independent approval.
-- [ ] Confirm CI on final audit-only head before promotion.
+- [x] Confirm CI on audit-only head f701c78 (119 tests, container fixture and all three workflows passed).
+- [ ] Confirm CI on subsequent candidate changes before promotion.
 - [ ] Obtain independent contract, artifact and technical/security reviews on the exact candidate and approved contract. No independent subagent capability was exposed to the maintainer host.
 - [ ] Independently deploy the trusted verifier/issuer and runtime supervisor with real process-tree limits, authenticated events, trusted policy and durable state; exercise denial and recovery paths in an authorized consumer pilot.
 - [ ] Run matched clean-host agent evaluations and measure actual false completion, bypass, regression and overhead, without fabricated metrics.
@@ -75,3 +76,7 @@ Self-audit: the eval plan lacked executable matching/aggregation. Added a bounde
 Tested implementation head: d9232355a5594464ccc8e086556ac108784e8968. [Documentation integrity](https://github.com/Neguchads/spec-to-proof/actions/runs/48390160944), job 148611462957: 119 tests in 1.267s, OK; controlled container runtime/deadline fixture passed. [Workflow security](https://github.com/Neguchads/spec-to-proof/actions/runs/48390160787) and [advanced quality](https://github.com/Neguchads/spec-to-proof/actions/runs/48390162150) completed successfully. The 10 evaluation scorer tests are synthetic and are not real model evaluations. The preceding 7 receipt-promotion tests exercise actual disposable Git and journal integration. CDOS read-only audit is scoped to existing ROM-free CI evidence. No local clone was available due to DNS; no Codex executable, independent subagent interface or separately administered trusted runtime was available.
 
 Disposition: **BLOCKED FOR STABLE RELEASE; candidate implementation and controlled checks verified.** Remaining external gates: independent reviews, authenticated issuer and consumer runtime/state supervision, matched real agent evaluations, consumer gameplay QA where required, owner release authorization. A CI pass does not close these. Do not merge this draft on behalf of the agent without satisfying the project gates. Final documentation-only head must also pass CI.
+
+## Dashboard increment
+
+The final audit-only parent f701c78 passed all three workflows, with 119 tests in 1.841s (job 148612308060) and controlled container fixture success. README now presents 17 linked cards, observed test history and separate external qualification gates from a pinned snapshot. The 16/17 reference checklist is not production readiness. Rendering consistency is checked by CI. No external gates are closed by this documentation change.
