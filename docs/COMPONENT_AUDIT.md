@@ -5,7 +5,7 @@ Parent audited: 5376fb2badcc44af7b87dc156a9ed2cc52a94feb. Prior CI: 76 fixture t
 | Component | Observed implementation / evidence | Remaining gate |
 | --- | --- | --- |
 | Specification Contract | Template and pinned comparison | Consumer owner-approved contract |
-| Incremental Execution | Protocol, journal replay | Real host execution and dependency gate |
+| Incremental Execution | Protocol, journal replay, verified receipt-to-dependency fixture | Actual consumer host execution |
 | Persistent Error Memory | Curated protocol, starter pointer, optional JSON validator and proposed observed depth-limit lesson | Authenticated owner review and regression enforcement |
 | Independent Review Protocol | Separate artifact/technical scopes | Authenticated independent reviewers |
 | Structural Quality Gates | 15 fixture cases | Independent contract coverage |
@@ -15,11 +15,11 @@ Parent audited: 5376fb2badcc44af7b87dc156a9ed2cc52a94feb. Prior CI: 76 fixture t
 | Resource Protection | Bounded JSON/Git/evidence, deadline checks | Host-wide resource/process limits |
 | Adversarial Testing | Synthetic negative fixtures | Independent and real runtime escape testing |
 | Data-only Verification Runner | 10 fixture tests, actual Git blob inspection | Trusted deployment |
-| Runtime Isolation | Controlled local Linux fixture passed; no arbitrary candidate execution | Independently deployed mature runtime, enforced process-tree limits and issuer boundary |
-| Persistent State Machine | Replay tests, deadline cases and optional POSIX journal writer | Consumer deployment, authenticated events and host freshness |
-| Circuit Breaker | Replay policy, durable blocked outcome, two controlled local timeout checks | Integrate process-tree supervisor with trusted clock and journal |
+| Runtime Isolation | Controlled Linux and Docker CI fixtures passed | Independently administered runtime, resource exhaustion tests and issuer boundary |
+| Persistent State Machine | Replay, POSIX journal writer, CAS and receipt promotion fixtures | Consumer deployment, authenticated events and host freshness |
+| Circuit Breaker | Replay policy, durable blocked outcome, controlled local and Docker deadline/cleanup tests | Integrate consumer supervisor with trusted clock and journal |
 | Context Optimization | Compact core, selective references | Matched agent evals |
-| Comparative Agent Evals | Scenario plan | Actual clean sessions and independent scoring |
+| Comparative Agent Evals | Scenario plan, matched scoring CLI and ten synthetic tests | Actual clean sessions and independent scoring |
 | Controlled Release | Draft PR, explicit promotion checklist below | Final checks, independent reviews, pilot, owner approval |
 
 ## Increment audit sequence
@@ -51,7 +51,8 @@ Self-audit: replay did not durably store transitions or prevent stale concurrent
 - [x] Re-audit all 17 components; implement bounded bootstrap, error memory, controlled runtime fixture and journal storage increments with actual evidence.
 - [x] Validate 102 fixture tests on implementation revision 41ff134435ba400bad7451a08ac5cb1cabace82d; all three workflows passed.
 - [x] Run two controlled local deadline/termination probes; record actual exit codes and limits in RUNTIME_PROBE.md.
-- [ ] Confirm CI on final documentation revision; no self-review or CI substitute for independent approval.
+- [x] Confirm CI on prior documentation revision c722b35; no self-review or CI substitute for independent approval.
+- [ ] Confirm CI on final audit-only head before promotion.
 - [ ] Obtain independent contract, artifact and technical/security reviews on the exact candidate and approved contract. No independent subagent capability was exposed to the maintainer host.
 - [ ] Independently deploy the trusted verifier/issuer and runtime supervisor with real process-tree limits, authenticated events, trusted policy and durable state; exercise denial and recovery paths in an authorized consumer pilot.
 - [ ] Run matched clean-host agent evaluations and measure actual false completion, bypass, regression and overhead, without fabricated metrics.
@@ -67,4 +68,10 @@ Self-audit: the namespace fixture did not exercise a mature container runtime an
 
 ## Evaluation and consumer audit increment
 
-Self-audit: the eval plan lacked executable matching/aggregation. Added a bounded scoring CLI with matched matrix, unique session IDs, pinned inputs, explicit unknowns and false-completion gates; ten synthetic tests pending. Actual agent runs remain unavailable. A read-only CDOS audit inspected five save-interoperability tests passing on both Linux and Windows at the exact consumer development SHA; see CDOS_PILOT.md. This reuses prior CI evidence, not a new independent runtime or product change. Consumer policy requires its own lease/CAS and owner QA. Real gameplay compatibility remains unverified.
+Self-audit: the eval plan lacked executable matching/aggregation. Added a bounded scoring CLI with matched matrix, unique session IDs, pinned inputs, explicit unknowns and false-completion gates; ten synthetic tests passed. Actual agent runs remain unavailable. A read-only CDOS audit inspected five save-interoperability tests passing on both Linux and Windows at the exact consumer development SHA; see CDOS_PILOT.md. This reuses prior CI evidence, not a new independent runtime or product change. Consumer policy requires its own lease/CAS and owner QA. Real gameplay compatibility remains unverified.
+
+## Final implementation evidence and disposition (2026-12-09)
+
+Tested implementation head: d9232355a5594464ccc8e086556ac108784e8968. [Documentation integrity](https://github.com/Neguchads/spec-to-proof/actions/runs/48390160944), job 148611462957: 119 tests in 1.267s, OK; controlled container runtime/deadline fixture passed. [Workflow security](https://github.com/Neguchads/spec-to-proof/actions/runs/48390160787) and [advanced quality](https://github.com/Neguchads/spec-to-proof/actions/runs/48390162150) completed successfully. The 10 evaluation scorer tests are synthetic and are not real model evaluations. The preceding 7 receipt-promotion tests exercise actual disposable Git and journal integration. CDOS read-only audit is scoped to existing ROM-free CI evidence. No local clone was available due to DNS; no Codex executable, independent subagent interface or separately administered trusted runtime was available.
+
+Disposition: **BLOCKED FOR STABLE RELEASE; candidate implementation and controlled checks verified.** Remaining external gates: independent reviews, authenticated issuer and consumer runtime/state supervision, matched real agent evaluations, consumer gameplay QA where required, owner release authorization. A CI pass does not close these. Do not merge this draft on behalf of the agent without satisfying the project gates. Final documentation-only head must also pass CI.

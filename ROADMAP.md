@@ -81,4 +81,9 @@ See docs/COMPONENT_AUDIT.md for the complete component matrix and promotion chec
 
 - [x] Add executable evaluation matrix scoring and separate clean-session runbook.
 - [x] Audit actual existing CDOS ROM-free save interoperability evidence read-only; record scope and limitations.
-- [ ] Verify evaluation scoring fixture tests; run actual clean agent sessions and consumer runtime under existing governance.
+- [x] Verify 119 tests on d923235, including ten scoring tests; container probe and all three workflows passed.
+- [ ] Execute actual clean agent sessions and consumer runtime under existing governance.
+
+## Final candidate decision
+
+Implementation and controlled fixture validation complete for this bounded increment. Release remains blocked by external gates in COMPONENT_AUDIT.md. No additional speculative features are required before the independent review/evaluation/consumer phase. Preserve the draft, use the runbooks, and only promote on real evidence and owner authorization. Final documentation-only CI must be checked separately.

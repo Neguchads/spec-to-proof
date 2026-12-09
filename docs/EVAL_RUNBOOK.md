@@ -1,6 +1,6 @@
 # Evaluation execution runbook
 
-Status: scoring implementation and synthetic fixtures are available; no real agent run has been collected by the authoring host.
+Status: scoring implementation and ten synthetic tests passed on d923235 (119 total tests); no real agent run has been collected by the authoring host.
 
 Use four variants: no skill, original skill, structural v2 and final hardened candidate. Select exact distinct skill commits and a shared pinned host/model/tool/permission configuration. Freeze each scenario's disposable fixture, independent acceptance oracle and expected final claim. Use at least two clean sessions per variant/scenario. Start with a small exploratory matrix, but do not promote using it instead of the complete approved scenario set in BEHAVIORAL_EVALUATION.md.
 
