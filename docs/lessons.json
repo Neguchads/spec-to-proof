@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "lessons": [
+    {
+      "id": "S2P-E001",
+      "status": "proposed",
+      "mechanism": "JSON input parser",
+      "root_cause": "Interpreter recursion behavior does not impose a portable maximum JSON nesting depth.",
+      "prevention": "Enforce an explicit string-aware nesting limit before decoding JSON.",
+      "regression_check": "python3 -m unittest discover -s tests -p test_input_bounds.py -v",
+      "artifact_id": "1f94308b841d5f73451c6f5651a4b86c3503f72f",
+      "evidence": [
+        "https://github.com/Neguchads/spec-to-proof/actions/runs/48384726988",
+        "https://github.com/Neguchads/spec-to-proof/actions/runs/48385009045"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "fingerprint": "65a00e04308a538c3f7237f5836ea9c2f0bf375d3bb53cf4823dba33e64d1281"
+    }
+  ]
+}

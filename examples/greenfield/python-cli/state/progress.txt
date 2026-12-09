@@ -1,0 +1,3 @@
+Starter example. No consumer project verification or owner approval is recorded.
+Before implementation: approve the contract, record a Git baseline, protect oracle inputs outside builder authority, and run the smoke check.
+After each increment: record revision, checks, observed results, blockers, and the next bounded task.
